@@ -313,7 +313,7 @@ function intervention_test_card(array $t, string $csrf, string $questionsText, b
         . '<span class="itest-dot" style="background: ' . ($active ? '#4dffa0' : '#5b6373') . ';" aria-hidden="true"></span>'
         . '<strong>' . $e($t['title']) . '</strong>'
         . '<span>' . $e($t['subject'] ?? '') . ' · ' . $e($t['grade_label'] ?? '') . ' · Part ' . (int) ($t['part'] ?? 1) . '</span>'
-        . '<span>' . (int) ($t['qcount'] ?? 0) . ' items · ' . $e(intervention_band_scale((int) ($t['mcqcount'] ?? $t['qcount'] ?? 0))) . '</span>'
+        . '<span>' . (int) ($t['qcount'] ?? 0) . ' items · ' . (int) ($t['mcqpoints'] ?? $t['mcqcount'] ?? 0) . ' pts · ' . $e(intervention_band_scale((int) ($t['mcqpoints'] ?? $t['mcqcount'] ?? 0))) . '</span>'
         . '<span>' . ($active ? 'shown' : 'hidden') . ' · ' . ($maxa > 0 ? $maxa . '/student' : 'unlimited') . '</span>'
         . '</summary>';
     $html .= '<div class="itest-body">';

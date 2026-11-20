@@ -19,7 +19,7 @@
 
 declare(strict_types=1);
 
-const INTERVENTION_SUBJECTS = ['CP', 'CSS', 'ET'];
+const INTERVENTION_SUBJECTS = ['CP', 'CSS', 'ET', 'MIL'];
 const INTERVENTION_GRADES = ['G11', 'G12', 'JHS'];
 
 // Free-text aliases students may type for grade level -> canonical value.
@@ -55,7 +55,7 @@ const INTERVENTION_DEVELOPING_MIN = 18;
 // as "Q10: <text> | Q20: <text>" (empty when a test has no written items).
 const INTERVENTION_EXPORT_HEADERS = [
     'Submitted At (Asia/Manila)', 'Email', 'Full Name', 'Grade Level',
-    'Section', 'Assessment Title', 'Correct', 'Total', 'Score %', 'Passed',
+    'Section', 'Assessment Title', 'Points Earned', 'Points Possible', 'Score %', 'Passed',
     'Level', 'Written Responses', 'Focus Violations',
 ];
 
@@ -89,8 +89,11 @@ function intervention_list(PDO $pdo, bool $activeOnly = true, ?string $email = n
     $sql .= ' ORDER BY t.subject, t.grade_label, t.part';
     $rows = $pdo->query($sql)->fetchAll();
     $mcqCounts = [];
-    foreach ($pdo->query("SELECT test_id, COUNT(*) AS n FROM intervention_questions WHERE choices != '[]' GROUP BY test_id")->fetchAll() as $r) {
+    $mcqPoints = [];
+    // SUM(points) not COUNT(*): a test with weighted items still totals 30.
+    foreach ($pdo->query("SELECT test_id, COUNT(*) AS n, SUM(points) AS p FROM intervention_questions WHERE choices != '[]' GROUP BY test_id")->fetchAll() as $r) {
         $mcqCounts[(int) $r['test_id']] = (int) $r['n'];
+        $mcqPoints[(int) $r['test_id']] = (int) ($r['p'] ?? 0);
     }
     foreach ($rows as &$t) {
         $t['id'] = (int) $t['id'];
@@ -99,6 +102,7 @@ function intervention_list(PDO $pdo, bool $activeOnly = true, ?string $email = n
         $t['max_attempts'] = (int) $t['max_attempts'];
         $t['total_questions'] = (int) ($t['qcount'] ?? 0);
         $t['mcq_count'] = $mcqCounts[$t['id']] ?? 0;
+        $t['mcq_points'] = $mcqPoints[$t['id']] ?? 0;
         $t['attempts_left'] = null;
         if ($email !== null && $email !== '' && $t['max_attempts'] > 0) {
             $used = intervention_attempts_used($pdo, $t['id'], $email);
@@ -123,9 +127,11 @@ function intervention_get_test(PDO $pdo, string $slug, bool $includeInactive = f
     $row['passing_score'] = (int) $row['passing_score'];
     $row['max_attempts'] = (int) $row['max_attempts'];
     $row['total_questions'] = (int) ($row['qcount'] ?? 0);
-    $stmt = $pdo->prepare("SELECT COUNT(*) FROM intervention_questions WHERE test_id = :id AND choices != '[]'");
+    $stmt = $pdo->prepare("SELECT COUNT(*) AS n, SUM(points) AS p FROM intervention_questions WHERE test_id = :id AND choices != '[]'");
     $stmt->execute([':id' => $row['id']]);
-    $row['mcq_count'] = (int) $stmt->fetchColumn();
+    $agg = $stmt->fetch();
+    $row['mcq_count'] = (int) ($agg['n'] ?? 0);
+    $row['mcq_points'] = (int) ($agg['p'] ?? 0);
     return $row;
 }
 
@@ -135,7 +141,7 @@ function intervention_get_test(PDO $pdo, string $slug, bool $includeInactive = f
  */
 function intervention_get_questions(PDO $pdo, int $testId, bool $withKeys = false): array {
     $stmt = $pdo->prepare(
-        'SELECT position, prompt, choices' . ($withKeys ? ', correct' : '') . '
+        'SELECT position, prompt, choices, points' . ($withKeys ? ', correct' : '') . '
          FROM intervention_questions WHERE test_id = :id ORDER BY position ASC'
     );
     $stmt->execute([':id' => $testId]);
@@ -147,6 +153,7 @@ function intervention_get_questions(PDO $pdo, int $testId, bool $withKeys = fals
             'position' => (int) $r['position'],
             'prompt'   => (string) $r['prompt'],
             'choices'  => array_values($choices),
+            'points'   => max(1, (int) ($r['points'] ?? 1)),
         ];
         if ($withKeys) $row['correct'] = strtoupper(trim((string) ($r['correct'] ?? '')));
         $out[] = $row;
@@ -192,16 +199,21 @@ function intervention_validate_profile(string $name, string $grade, string $sect
 
 /**
  * Server-side scoring. $answers maps position => letter (any case);
- * $key maps position => correct letter. NEVER trusts a client score.
- * Returns [correct, total, pct (0-100 rounded to 1dp), passed (0/1)].
+ * $key maps position => correct letter; $points maps position => that
+ * item's point value (missing/0 counts as 1). NEVER trusts a client score.
+ * Returns [pointsEarned, pointsPossible, pct (0-100 rounded to 1dp), passed].
+ * Weighted items mean "correct" is a POINTS total, not a question count -
+ * a 2-point item answered right adds 2, exactly like two 1-point items would.
  */
-function intervention_grade_score(array $answers, array $key, int $passingScore): array {
+function intervention_grade_score(array $answers, array $key, array $points, int $passingScore): array {
     $correct = 0;
-    $total = count($key);
+    $total = 0;
     foreach ($key as $pos => $letter) {
+        $pts = max(1, (int) ($points[$pos] ?? 1));
+        $total += $pts;
         $given = strtoupper(trim((string) ($answers[$pos] ?? '')));
         if ($given !== '' && $given === strtoupper(trim((string) $letter))) {
-            $correct++;
+            $correct += $pts;
         }
     }
     $pct = $total > 0 ? round($correct / $total * 100, 1) : 0.0;
@@ -318,12 +330,28 @@ function intervention_verify_csrf(string $sent): bool {
 // ---------------------------------------------------------------------
 // Admin textarea question parser. One item per line:
 //   prompt || choice A || choice B || choice C || [choice D] || LETTER
+//   prompt || choice A || choice B || choice C || [choice D] || LETTER || N
 //   prompt || written                      (unscored free-text response)
+//   prompt || written || N
 // Choices may be 3 or 4 (ET P2 Q21 ships with 3 in the source material);
-// LETTER must sit inside the given choices. Written items are required,
-// stored, teacher-graded, and never auto-scored.
+// LETTER must sit inside the given choices. The optional trailing N is the
+// item's point value (1-99, default 1) - used for source items that cover
+// several answer slots (e.g. "4-5." stored as one question worth 2 points).
+// Written items are required, stored, teacher-graded, never auto-scored.
 // Returns ['questions' => [...]] or ['error' => message with line number].
 // ---------------------------------------------------------------------
+
+/**
+ * Validates an item's point value. Returns the integer, or ['error' => msg]
+ * with the line number already folded in.
+ */
+function intervention_parse_points(string $raw, int $lineno) {
+    $raw = trim($raw);
+    if (!preg_match('/^\d{1,2}$/', $raw) || (int) $raw < 1) {
+        return ['error' => 'Line ' . $lineno . ': points must be a whole number from 1 to 99.'];
+    }
+    return (int) $raw;
+}
 
 function intervention_parse_questions_text(string $text): array {
     $lines = preg_split('/\r\n|\r|\n/', $text);
@@ -339,11 +367,27 @@ function intervention_parse_questions_text(string $text): array {
             if ($parts[0] === '') {
                 return ['error' => 'Line ' . $lineno . ': a written prompt is required.'];
             }
-            $out[] = ['prompt' => $parts[0], 'choices' => [], 'correct' => ''];
+            $out[] = ['prompt' => $parts[0], 'choices' => [], 'correct' => '', 'points' => 1];
             continue;
         }
-        if (count($parts) < 5 || count($parts) > 6 || $parts[0] === '') {
-            return ['error' => 'Line ' . $lineno . ': expected "question || A || B || C || [D] || LETTER" or "question || written".'];
+        // Optional trailing point value, stripped before the key/choices split.
+        $points = 1;
+        if (count($parts) === 3 && mb_strtolower($parts[1]) === 'written') {
+            if ($parts[0] === '') {
+                return ['error' => 'Line ' . $lineno . ': a written prompt is required.'];
+            }
+            $points = intervention_parse_points($parts[2], $lineno);
+            if (is_array($points)) return $points;
+            $out[] = ['prompt' => $parts[0], 'choices' => [], 'correct' => '', 'points' => $points];
+            continue;
+        }
+        if (count($parts) < 5 || count($parts) > 7 || $parts[0] === '') {
+            return ['error' => 'Line ' . $lineno . ': expected "question || A || B || C || [D] || LETTER", optionally followed by "|| points", or "question || written".'];
+        }
+        if (count($parts) === 7) {
+            $points = intervention_parse_points($parts[6], $lineno);
+            if (is_array($points)) return $points;
+            array_pop($parts);
         }
         $letter = strtoupper(array_pop($parts));
         $prompt = array_shift($parts);
@@ -357,7 +401,7 @@ function intervention_parse_questions_text(string $text): array {
         if (strlen($letter) !== 1 || $letter < 'A' || $letter > $maxLetter) {
             return ['error' => 'Line ' . $lineno . ': answer key must be A–' . $maxLetter . ' for ' . count($choices) . ' choices.'];
         }
-        $out[] = ['prompt' => $prompt, 'choices' => $choices, 'correct' => $letter];
+        $out[] = ['prompt' => $prompt, 'choices' => $choices, 'correct' => $letter, 'points' => $points];
     }
     if (empty($out)) {
         return ['error' => 'No questions found. Paste at least one line.'];
@@ -370,8 +414,12 @@ function intervention_questions_to_text(PDO $pdo, int $testId): string {
     $rows = intervention_get_questions($pdo, $testId, true);
     $lines = [];
     foreach ($rows as $q) {
+        $pts = max(1, (int) ($q['points'] ?? 1));
+        // Only spell the value out when it isn't the default, so untouched
+        // tests round-trip byte-identical to what the teacher pasted.
+        $suffix = $pts === 1 ? '' : ' || ' . $pts;
         if (empty($q['choices'])) {
-            $lines[] = str_replace(["\r", "\n"], ' ', $q['prompt']) . ' || written';
+            $lines[] = str_replace(["\r", "\n"], ' ', $q['prompt']) . ' || written' . $suffix;
             continue;
         }
         $cells = [str_replace(["\r", "\n"], ' ', $q['prompt'])];
@@ -379,7 +427,7 @@ function intervention_questions_to_text(PDO $pdo, int $testId): string {
             $cells[] = str_replace(["\r", "\n"], ' ', (string) $c);
         }
         $cells[] = $q['correct'];
-        $lines[] = implode(' || ', $cells);
+        $lines[] = implode(' || ', $cells) . $suffix;
     }
     return implode("\n", $lines);
 }

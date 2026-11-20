@@ -310,9 +310,20 @@ function get_db(): PDO {
             prompt    TEXT NOT NULL,
             choices   TEXT NOT NULL,
             correct   TEXT NOT NULL,
+            points    INTEGER NOT NULL DEFAULT 1,
             UNIQUE (test_id, position)
         )'
     );
+    // Weighted items (v4): `points` is how much an item is worth. Paired
+    // source items ("4-5." covering two answer slots) are stored as ONE
+    // question worth 2, keeping every test's total at 30. Added after the
+    // table shipped, so unconditional check - same pattern as the DM/user
+    // column migrations above. Existing rows default to 1 point, so all
+    // previously created tests keep scoring exactly as they did.
+    $iqCols = $pdo->query('PRAGMA table_info(intervention_questions)')->fetchAll(PDO::FETCH_COLUMN, 1);
+    if (!in_array('points', $iqCols, true)) {
+        $pdo->exec('ALTER TABLE intervention_questions ADD COLUMN points INTEGER NOT NULL DEFAULT 1');
+    }
     $pdo->exec('CREATE INDEX IF NOT EXISTS idx_iq_test_pos ON intervention_questions(test_id, position)');
     $pdo->exec(
         'CREATE TABLE IF NOT EXISTS intervention_results (

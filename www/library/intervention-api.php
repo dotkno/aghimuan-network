@@ -134,6 +134,7 @@ if ($method === 'POST') {
     // MCQ positions score; written positions (no choices) are required
     // free text, stored for teacher grading, never auto-scored.
     $key = [];
+    $keyPoints = [];
     $choiceCounts = [];
     $writtenPositions = [];
     $budgets = [];
@@ -142,6 +143,7 @@ if ($method === 'POST') {
         $budgets[$pos] = intervention_question_budget($q);
         if (!empty($q['choices'])) {
             $key[$pos] = $q['correct'];
+            $keyPoints[$pos] = max(1, (int) ($q['points'] ?? 1));
             $choiceCounts[$pos] = count($q['choices']);
         } else {
             $writtenPositions[$pos] = true;
@@ -268,7 +270,7 @@ if ($method === 'POST') {
         }
         $answers[(int) $pos] = $entry['a'];
     }
-    [$correct, $total, $pct, $passed] = intervention_grade_score($answers, $key, (int) $test['passing_score']);
+    [$correct, $total, $pct, $passed] = intervention_grade_score($answers, $key, $keyPoints, (int) $test['passing_score']);
 
     // Tab-switch penalty: -1 per confirmed violation, floor at zero, then
     // the mastery band (and pass mark) is read off the deducted score.

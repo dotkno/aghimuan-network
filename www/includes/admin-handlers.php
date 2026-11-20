@@ -1013,8 +1013,8 @@ function handle_intervention_test_save(PDO $pdo): array {
     // their snapshots + stored answers, never off live question rows.
     $pdo->prepare('DELETE FROM intervention_questions WHERE test_id = :id')->execute([':id' => $testId]);
     $ins = $pdo->prepare(
-        'INSERT INTO intervention_questions (test_id, position, prompt, choices, correct)
-         VALUES (:t, :p, :prompt, :choices, :correct)'
+        'INSERT INTO intervention_questions (test_id, position, prompt, choices, correct, points)
+         VALUES (:t, :p, :prompt, :choices, :correct, :points)'
     );
     $pos = 0;
     foreach ($questions as $q) {
@@ -1026,9 +1026,14 @@ function handle_intervention_test_save(PDO $pdo): array {
             ':prompt' => $q['prompt'],
             ':choices' => $written ? '[]' : json_encode(array_values($q['choices'])),
             ':correct' => $written ? '' : $q['correct'],
+            ':points' => max(1, (int) ($q['points'] ?? 1)),
         ]);
     }
-    return ['success' => 'Test "' . $title . '" saved with ' . count($questions) . ' item(s).'];
+    $totalPoints = 0;
+    foreach ($questions as $q) {
+        $totalPoints += max(1, (int) ($q['points'] ?? 1));
+    }
+    return ['success' => 'Test "' . $title . '" saved with ' . count($questions) . ' item(s) worth ' . $totalPoints . ' point(s).'];
 }
 
 function handle_intervention_test_delete(PDO $pdo): array {

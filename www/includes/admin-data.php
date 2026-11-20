@@ -208,7 +208,8 @@ function load_intervention(PDO $pdo): array {
     $settings = intervention_status($pdo);
     $tests = $pdo->query(
         'SELECT t.*, (SELECT COUNT(*) FROM intervention_questions q WHERE q.test_id = t.id) AS qcount,
-         (SELECT COUNT(*) FROM intervention_questions q WHERE q.test_id = t.id AND q.choices != \'[]\') AS mcqcount
+         (SELECT COUNT(*) FROM intervention_questions q WHERE q.test_id = t.id AND q.choices != \'[]\') AS mcqcount,
+            (SELECT COALESCE(SUM(q.points), 0) FROM intervention_questions q WHERE q.test_id = t.id AND q.choices != \'[]\') AS mcqpoints
          FROM intervention_tests t
          ORDER BY t.subject, t.grade_label, t.part'
     )->fetchAll();

@@ -190,7 +190,7 @@ $e = fn($s) => htmlspecialchars((string) ($s ?? ''), ENT_QUOTES, 'UTF-8');
   <div id="take-root" class="window-card rounded-xl p-5 md:p-8 fade-up">
     <div class="text-[10px] font-display tracking-[0.25em] text-[#55F1F8]/80 uppercase"><?php echo $e($taking['subject']); ?> &middot; <?php echo $e($taking['grade_label']); ?> &middot; Part <?php echo (int) $taking['part']; ?></div>
     <h1 class="font-display font-black text-xl md:text-2xl mt-1"><?php echo $e($taking['title']); ?></h1>
-    <p class="text-white/60 text-sm mt-1"><?php echo (int) $taking['total_questions']; ?> items<?php echo $taking['mcq_count'] < $taking['total_questions'] ? ' (' . (int) $taking['mcq_count'] . ' auto-scored, rest teacher-graded)' : ''; ?> &middot; <?php echo $e(intervention_band_scale((int) $taking['mcq_count'])); ?><?php echo $taking['attempts_left'] !== null ? ' &middot; ' . (int) $taking['attempts_left'] . ' attempt(s) left' : ' &middot; unlimited attempts'; ?></p>
+    <p class="text-white/60 text-sm mt-1"><?php echo (int) $taking['total_questions']; ?> items, <?php echo (int) ($taking['mcq_points'] ?? $taking['mcq_count']); ?> points<?php echo $taking['mcq_count'] < $taking['total_questions'] ? ' (' . (int) $taking['mcq_count'] . ' auto-scored, rest teacher-graded)' : ''; ?> &middot; <?php echo $e(intervention_band_scale((int) ($taking['mcq_points'] ?? $taking['mcq_count']))); ?><?php echo $taking['attempts_left'] !== null ? ' &middot; ' . (int) $taking['attempts_left'] . ' attempt(s) left' : ' &middot; unlimited attempts'; ?></p>
     <div class="rounded-lg p-3 text-sm mt-3" style="border:1px solid rgba(255,206,107,.5); background:rgba(255,206,107,.07); color:#ffe1a1;"><?php echo $e($headsUp); ?></div>
 
     <div id="take-alert" class="hidden mt-4 rounded-lg p-3 text-sm"></div>
@@ -247,6 +247,9 @@ $e = fn($s) => htmlspecialchars((string) ($s ?? ''), ENT_QUOTES, 'UTF-8');
     ?>
     <div class="mt-4 flex items-center gap-3 flex-wrap text-sm">
       <span class="font-display text-xs tracking-[0.2em] text-white/60">QUESTION <?php echo $stageIndex + 1; ?> OF <?php echo max(1, $qTotal); ?></span>
+      <?php if ((int) ($q['points'] ?? 1) > 1): ?>
+      <span class="font-display text-xs tracking-[0.15em]" style="color:#ffd166;" title="This single item is worth more than one point">WORTH <?php echo (int) $q['points']; ?> POINTS</span>
+      <?php endif; ?>
       <span class="flex-1 min-w-[80px] h-1.5 rounded bg-white/10 overflow-hidden"><span id="q-progress" class="block h-full" style="width: <?php echo $qTotal > 0 ? round(($stageIndex / $qTotal) * 100) : 0; ?>%; background: #55F1F8;"></span></span>
       <span id="q-timer" class="font-display font-bold text-lg neon-cyan" data-remaining="<?php echo (int) $stageRemaining; ?>">--:--</span>
       <span id="q-viol" class="font-display text-[11px] tracking-[0.15em] text-white/60" title="Each tab-switch over 3 seconds deducts 1 point">FOCUS: <span id="q-viol-n"><?php echo (int) ($attempt['violations'] ?? 0); ?></span></span>
@@ -581,7 +584,7 @@ $e = fn($s) => htmlspecialchars((string) ($s ?? ''), ENT_QUOTES, 'UTF-8');
           <div class="flex-1 min-w-0">
             <div class="text-[10px] font-display tracking-[0.25em] uppercase" style="color:#55F1F8;"><?php echo $e($t['subject']); ?> &middot; <?php echo $e($t['grade_label']); ?> &middot; Part <?php echo (int) $t['part']; ?></div>
             <div class="font-display font-bold text-lg mt-0.5"><?php echo $e($t['title']); ?></div>
-            <div class="text-white/55 text-sm mt-0.5"><?php echo (int) $t['total_questions']; ?> items<?php echo $t['mcq_count'] < $t['total_questions'] ? ' (' . (int) $t['mcq_count'] . ' auto-scored)' : ''; ?> &middot; <?php echo $e(intervention_band_scale((int) $t['mcq_count'])); ?><?php echo $t['attempts_left'] !== null ? ' &middot; ' . (int) $t['attempts_left'] . ' of ' . (int) $t['max_attempts'] . ' attempt(s) left' : ' &middot; unlimited attempts'; ?></div>
+            <div class="text-white/55 text-sm mt-0.5"><?php echo (int) $t['total_questions']; ?> items, <?php echo (int) ($t['mcq_points'] ?? $t['mcq_count']); ?> points<?php echo $t['mcq_count'] < $t['total_questions'] ? ' (' . (int) $t['mcq_count'] . ' auto-scored)' : ''; ?> &middot; <?php echo $e(intervention_band_scale((int) ($t['mcq_points'] ?? $t['mcq_count']))); ?><?php echo $t['attempts_left'] !== null ? ' &middot; ' . (int) $t['attempts_left'] . ' of ' . (int) $t['max_attempts'] . ' attempt(s) left' : ' &middot; unlimited attempts'; ?></div>
           </div>
           <?php if ($t['attempts_left'] === 0): ?>
             <span class="text-white/40 font-display text-xs tracking-[0.2em]">LIMIT REACHED</span>

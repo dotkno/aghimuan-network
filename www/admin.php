@@ -1281,6 +1281,7 @@ $default_tab = get_default_tab();
                                 <option value="CP">CP</option>
                                 <option value="CSS">CSS</option>
                                 <option value="ET">ET</option>
+                                <option value="MIL">MIL</option>
                             </select>
                         <select class="field-input" name="grade_label" style="flex: 1; min-width: 100px;">
                             <option value="G11">G11</option>
@@ -1291,7 +1292,7 @@ $default_tab = get_default_tab();
                         <input class="field-input" type="number" name="max_attempts" min="0" max="99" value="0" title="Max attempts (0 = unlimited)" style="flex: 1; min-width: 120px;">
                     </div>
                     <label style="font-size: .85rem; color: var(--muted);"><input type="checkbox" name="is_active" value="1" checked> Visible to students (when program is live)</label>
-                        <textarea class="field-input" name="questions_text" rows="8" style="font-family: monospace; font-size: .8rem;" placeholder="One per line: question || A || B || C || [D] || LETTER. Or: question || written" required></textarea>
+                        <textarea class="field-input" name="questions_text" rows="8" style="font-family: monospace; font-size: .8rem;" placeholder="One per line: question || A || B || C || [D] || LETTER. Or: question || written. Optional last field = points, e.g. || 2 for an item worth two points." required></textarea>
                         <button type="submit" class="btn-submit" style="align-self: flex-start;">Add Test</button>
                     </form>
                     </div>
