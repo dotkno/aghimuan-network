@@ -384,6 +384,8 @@
     this.expandedIds = new Set();
     this.expandedReplyParentIds = new Set();
     this.pollTimer = null;
+    this.pollInFlight = false;
+    this.sectionVisible = false;
     this.deletedIds = new Set();
   }
 
@@ -400,7 +402,41 @@
     this.comments = comments;
     this.render();
     this.notifyCountChanged();
-    this.pollTimer = setInterval(() => this.poll(), POLL_INTERVAL_MS);
+    this.observeSection();
+    this.startPolling();
+  };
+
+  // Every mounted card shares the same poll interval, so watching for the card
+  // entering the viewport is what keeps a feed of eight posts from firing eight
+  // requests every tick, most of them for comments nobody can see.
+  CommentSection.prototype.observeSection = function () {
+    if (typeof IntersectionObserver !== 'function') {
+      this.sectionVisible = true;
+      return;
+    }
+    this.observer = new IntersectionObserver((entries) => {
+      const last = entries[entries.length - 1];
+      if (last) this.sectionVisible = !!last.isIntersecting;
+    }, { rootMargin: '200px 0px' });
+    this.observer.observe(this.root);
+  };
+
+  CommentSection.prototype.startPolling = function () {
+    if (this.pollTimer) return;
+    this.pollTimer = setInterval(() => this.pollTick(), POLL_INTERVAL_MS);
+  };
+
+  // One tick, skipped unless a request is worth making: background tab, card
+  // scrolled away, or the previous poll has not finished yet. Without this a
+  // single open page polls its own comments forever and never stops.
+  CommentSection.prototype.pollTick = function () {
+    if (document.visibilityState === 'hidden') return;
+    if (!this.sectionVisible) return;
+    if (this.pollInFlight) return;
+    this.pollInFlight = true;
+    this.poll()
+      .catch(() => {})
+      .then(() => { this.pollInFlight = false; });
   };
 
   CommentSection.prototype.fetchComments = async function () {
