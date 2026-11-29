@@ -72,31 +72,9 @@ $aghiCsrfToken = csrf_token();
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 
-<link rel="stylesheet" href="styles.css?v=8">
-<style>
-  :root {
-    --navy: #03037E;
-    --royal: #2B438E;
-    --tech: #3096C7;
-    --cyan: #55F1F8;
-    --silver: #AEB7C0;
-    --steel: #767CA1;
-    --white: #F1F2F5;
-    --charcoal: #15161C;
-    --glass-bg: rgba(255, 255, 255, 0.035);
-    --glass-bg-hover: rgba(255, 255, 255, 0.065);
-    --glass-border: rgba(255, 255, 255, 0.08);
-    --glass-border-active: rgba(85, 241, 248, 0.45);
-    --font-display: 'Space Grotesk', sans-serif;
-    --font-body: 'Inter', sans-serif;
-    --font-mono: 'JetBrains Mono', monospace;
-    --line: rgba(118, 124, 161, 0.28);
-    --line-soft: rgba(118, 124, 161, 0.15);
-    --glass-line: rgba(255, 255, 255, 0.08);
-    --sidebar-w: 275px;
-    --radius: 14px;
-  }
-
+<link rel="stylesheet" href="/css/ui.css">
+<link rel="stylesheet" href="styles.css?v=12">
+<style data-pjax-style>
   .ic {
     width: 16px;
     height: 16px;
@@ -1263,6 +1241,205 @@ $aghiCsrfToken = csrf_token();
     .app-sidebar { background: #15161C !important; }
   }
 </style>
+<style data-pjax-style>
+  /* ---- Phase 3 pilot: lab-bench hero (scoped .lab-*) ---- */
+  .lab-hero {
+    padding: clamp(2rem, 5vw, 3.5rem) 0 clamp(1.5rem, 3vw, 2.25rem);
+  }
+  .lab-meta {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--sp-2);
+    margin-bottom: var(--sp-4);
+    font: 500 var(--text-xs)/1 var(--font-mono);
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+    color: var(--steel);
+  }
+  .lab-meta b { color: var(--white); font-weight: 600; }
+  .lab-meta .live-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--success);
+    animation: lab-pulse 2.4s var(--ease-in-out) infinite;
+  }
+  @keyframes lab-pulse {
+    0% { box-shadow: 0 0 0 0 rgba(111, 227, 176, 0.45); }
+    70% { box-shadow: 0 0 0 8px rgba(111, 227, 176, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(111, 227, 176, 0); }
+  }
+  .lab-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(280px, 360px);
+    gap: clamp(1.5rem, 4vw, 3rem);
+    align-items: end;
+  }
+  .lab-copy h1 {
+    max-width: 18ch;
+    margin: 0 0 var(--sp-4);
+    font-size: clamp(2rem, 5.2vw, 3.4rem);
+    line-height: 1.05;
+    letter-spacing: var(--tracking-tight);
+  }
+  .lab-copy .lede {
+    max-width: 56ch;
+    margin-bottom: var(--sp-6);
+    color: var(--silver);
+    font-size: var(--text-md);
+    line-height: var(--leading-body);
+  }
+  .lab-cta { display: flex; flex-wrap: wrap; gap: var(--sp-3); }
+  .lab-card {
+    display: grid;
+    gap: var(--sp-1);
+    padding: var(--sp-4);
+    border: 1px solid var(--line);
+    border-radius: var(--r-md);
+    background: var(--surface-1);
+  }
+  .lab-card-kicker {
+    padding: var(--sp-1) 0 var(--sp-2);
+    font: 600 var(--text-2xs)/1 var(--font-mono);
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+    color: var(--steel);
+  }
+  .lab-card-row {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-3);
+    padding: var(--sp-3);
+    border-radius: var(--r-sm);
+    transition: background-color var(--dur-2) ease;
+  }
+  .lab-card-row:hover { background: var(--surface-2); }
+  .lab-card-row .icon {
+    flex: none;
+    width: 20px;
+    height: 20px;
+    display: grid;
+    place-items: center;
+    color: var(--cyan);
+  }
+  .lab-card-row strong {
+    display: block;
+    font: 600 var(--text-sm)/1.3 var(--font-display);
+    color: var(--white);
+  }
+  .lab-card-row small {
+    display: block;
+    margin-top: 2px;
+    font: 400 var(--text-xs)/1.4 var(--font-body);
+    color: var(--steel);
+  }
+  .lab-card-row .go { flex: none; margin-left: auto; color: var(--steel); }
+  @media (max-width: 860px) {
+    .lab-grid { grid-template-columns: 1fr; align-items: start; }
+  }
+
+  /* ---- Phase 3: hybrid nav (sharper corners) ---- */
+  .topnav {
+    position: sticky;
+    top: 0;
+    z-index: var(--z-sticky);
+    display: flex;
+    align-items: center;
+    gap: var(--sp-4);
+    height: 60px;
+    padding: 0 clamp(var(--sp-4), 4vw, var(--sp-8));
+    border-bottom: 1px solid var(--line);
+    background: rgba(21, 22, 28, 0.9);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+  .topnav-brand { display: flex; align-items: center; gap: var(--sp-2); flex: none; }
+  .topnav-logo { border-radius: var(--r-sm); }
+  .topnav-name {
+    font: 700 var(--text-md)/1 var(--font-display);
+    letter-spacing: var(--tracking-tight);
+    color: var(--white);
+  }
+  .topnav-dot { color: var(--cyan); }
+
+  .app-shell { grid-template-columns: 1fr; }
+
+  /* Mobile nav is the top-bar drawer (styles.css). The old bottom tab bar is gone. */
+
+  @media (max-width: 640px) {
+    .topnav { height: 54px; }
+  }
+
+  /* account cluster + members trigger, given a proper place in the bar */
+  .topnav-account {
+    margin-left: auto;
+    flex: none;
+    display: flex;
+    align-items: center;
+    gap: var(--sp-2);
+  }
+  .topnav-account .aghi-aw-guest { gap: var(--sp-2); }
+  .topnav-account .aghi-aw-guest a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 40px;
+    padding: 0 var(--sp-4);
+    border: 1px solid var(--line);
+    border-radius: var(--r-sm);
+    background: var(--surface-2);
+    color: var(--silver);
+    font: 600 var(--text-sm)/1 var(--font-body);
+    letter-spacing: 0;
+    transition: background-color var(--dur-2) ease, color var(--dur-2) ease, border-color var(--dur-2) ease;
+  }
+  .topnav-account .aghi-aw-guest a:hover { color: var(--white); background: var(--surface-3); }
+  .topnav-account .aghi-aw-guest a.aghi-aw-signup {
+    background: var(--cyan);
+    border-color: var(--cyan);
+    color: var(--navy);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+  .topnav-account .aghi-aw-guest a.aghi-aw-signup:hover {
+    background: var(--cyan);
+    color: var(--navy);
+    filter: brightness(1.06);
+  }
+  .topnav-account .aghi-ml-trigger { border-radius: var(--r-sm); }
+  .topnav-account .aghi-aw-inbox-btn,
+  .topnav-account .aghi-aw-avatar-btn { border-radius: var(--r-sm); }
+  @media (max-width: 520px) {
+    .topnav-name { display: none; }
+    .topnav-account .aghi-aw-guest a {
+      min-height: 34px;
+      padding: 0 var(--sp-3);
+      font-size: var(--text-xs);
+    }
+  }
+
+  /* desktop members button replaces the side pull-tab */
+  .topnav-members {
+    display: none;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border: 1px solid var(--line);
+    border-radius: var(--r-sm);
+    background: var(--surface-2);
+    color: var(--silver);
+    cursor: pointer;
+    transition: background-color var(--dur-2) ease, color var(--dur-2) ease, border-color var(--dur-2) ease;
+  }
+  .topnav-members:hover { color: var(--white); background: var(--surface-3); border-color: var(--glass-border-active); }
+  .topnav-members[aria-expanded="false"] { color: var(--steel); }
+  @media (min-width: 769px) {
+    .topnav-members { display: inline-grid; }
+  }
+  .aghi-ml-reopen-tab { display: none !important; }
+</style>
 </head>
 <body>
 
@@ -1283,94 +1460,76 @@ $aghiCsrfToken = csrf_token();
 
 <a href="#main" class="skip-link">Skip to content</a>
 
+<header class="topnav">
+  <a class="topnav-brand" href="/index.html">
+    <img class="topnav-logo" src="CLUB LOGO.png" alt="" width="34" height="34" decoding="async">
+    <span class="topnav-name">AGHIMUAN<span class="topnav-dot">.</span></span>
+  </a>
+    <nav class="topnav-links" aria-label="Primary">
+    <a href="/index.html" class="is-active" aria-current="page">Home</a>
+    <a href="/about.html">About</a>
+    <a href="/faq.html">FAQ</a>
+    <a href="/reviewers.php">Reviewers</a>
+    <a href="/resources/index.html">Resources</a>
+    <a href="/creations/index.html">Creations</a>
+    <a href="/games/index.html">Games</a>
+    <a class="feedback-link js-feedback" href="/feedback.php" id="feedbackLink">Feedback</a>
+  </nav>
+  <div class="topnav-account">
+    <button type="button" class="topnav-members" id="membersBtn" aria-label="Toggle members" aria-expanded="true">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+    </button>
+    <div id="aghi-account-widget"></div>
+  </div>
+</header>
+
 <div class="app-shell">
 
-<!-- ============ sticky sidebar chrome ============ -->
-<aside class="app-sidebar" id="appSidebar">
-  <div class="sidebar-head">
-    <a class="brand" href="index.html">
-      <img class="brand-logo" src="CLUB LOGO.png" alt="Aghimuan logo" width="46" height="46" fetchpriority="high" decoding="async">
-      <span class="brand-text">
-        <strong>AGHIMUAN.ONLINE</strong>
-        <small>Connect · Innovate · Explore</small>
-      </span>
-    </a>
-    <button type="button" class="icon-btn sidebar-close" id="sidebarClose" aria-label="Close menu"><svg class="ic" aria-hidden="true"><use href="#i-close"/></svg></button>
-  </div>
-  <nav class="sidebar-nav" aria-label="Primary">
-    <a class="rail-link is-active" href="index.html" aria-current="page"><svg class="ic" aria-hidden="true"><use href="#i-home"/></svg><span>Home</span></a>
-    <span class="nav-section">General</span>
-    <a class="rail-link" href="about.html"><svg class="ic" aria-hidden="true"><use href="#i-info"/></svg><span>About</span></a>
-    <a class="rail-link" href="faq.html"><svg class="ic" aria-hidden="true"><use href="#i-help"/></svg><span>FAQ</span></a>
-    <span class="nav-section">Educational</span>
-    <a class="rail-link" href="reviewers.html"><svg class="ic" aria-hidden="true"><use href="#i-book"/></svg><span>Reviewers</span></a>
-    <a class="rail-link" href="resources/index.html"><svg class="ic" aria-hidden="true"><use href="#i-link"/></svg><span>Resource Hub</span></a>
-    <a class="rail-link" href="creations/index.html"><svg class="ic" aria-hidden="true"><use href="#i-chip"/></svg><span>Creations Hub</span></a>
-    <span class="nav-section">Entertainment</span>
-    <a class="rail-link" href="games/index.html"><svg class="ic" aria-hidden="true"><use href="#i-game"/></svg><span>Games</span></a>
-    <a class="rail-link feedback-link" href="feedback.php" id="feedbackLink"><svg class="ic" aria-hidden="true"><use href="#i-help"/></svg><span id="feedbackLinkText">Share feedback</span><span class="feedback-dot" aria-hidden="true"></span></a>
-  </nav>
-  <div class="sidebar-foot">
-    <a class="side-fb" href="https://www.facebook.com/people/Aghimuan-Club/61566410825100/" target="_blank" rel="noopener" aria-label="Aghimuan on Facebook">
-      <svg class="ic" aria-hidden="true"><use href="#i-fb"/></svg>
-      <span>PCU - D · ICT ORG</span>
-    </a>
-  </div>
-</aside>
-<div class="sidebar-overlay" id="sidebarOverlay" hidden></div>
-
   <div class="app-main">
-  <!-- ============ topbar chrome ============ -->
-  <header class="app-topbar">
-    <button type="button" class="icon-btn menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false"><svg class="ic" aria-hidden="true"><use href="#i-menu"/></svg></button>
-    <div class="topbar-actions">
-      <div id="aghi-account-widget"></div>
-    </div>
-  </header>
 
+    <div id="pjax-root">
     <main id="main">
 
-      <div class="hero-frame">
-        <div class="hero-grid">
-          <section class="welcome-banner">
-            <span class="eyebrow">PCU-Dasmariñas · ICT Student Organization</span>
-            <h1>Building the <span class="accent">circuits</span> behind PCU-D's next builders.</h1>
-            <p class="lede">Aghimuan is the home base for students working in robotics, programming, and system servicing — a place to learn by building, and to build alongside people who already speak the same language.</p>
-            <div class="banner-cta">
-              <a href="about.html" class="btn btn-primary">Meet the club <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-              <a href="reviewers.html" class="btn btn-ghost">Browse reviewers</a>
+      <section class="lab-hero" aria-labelledby="labTitle">
+        <div class="lab-meta">
+          <span class="live-dot" aria-hidden="true"></span>
+          <span>Q3</span>
+          <span aria-hidden="true">·</span>
+          <span>3 tracks</span>
+          <span aria-hidden="true">·</span>
+          <span><b id="statAnnouncements">–</b> announcements</span>
+          <span aria-hidden="true">·</span>
+          <span><b id="statEvents">–</b> events</span>
+        </div>
+        <div class="lab-grid">
+          <div class="lab-copy">
+            <h1 id="labTitle">Build the systems behind PCU-D's next builders.</h1>
+            <p class="lede">Aghimuan is the home base for students in robotics, programming, and system servicing. Learn by building, alongside people who already speak the same language.</p>
+            <div class="lab-cta">
+              <a href="about.html" class="btn btn-primary">Meet the club</a>
+              <a href="reviewers.php" class="btn btn-ghost">Browse reviewers</a>
             </div>
-            <div class="hero-stats">
-              <span class="stat-pill">Robotics</span>
-              <span class="stat-pill">Programming</span>
-              <span class="stat-pill">System servicing</span>
-              <span class="stat-pill"><b id="statAnnouncements">–</b>&nbsp;announcements</span>
-              <span class="stat-pill"><b id="statEvents">–</b>&nbsp;upcoming events</span>
-            </div>
-          </section>
-          <aside class="hero-side" aria-label="Start here">
-            <span class="hero-side-kicker">Start here</span>
-            <div class="hero-links">
-              <a class="hero-link" href="reviewers.html">
-                <span class="icon"><svg class="ic" aria-hidden="true"><use href="#i-book"/></svg></span>
-                <span><strong>ICT Reviewers</strong><small>Study guides for every track</small></span>
-                <svg class="ic go" aria-hidden="true"><use href="#i-arrow"/></svg>
-              </a>
-              <a class="hero-link" href="creations/index.html">
-                <span class="icon"><svg class="ic" aria-hidden="true"><use href="#i-chip"/></svg></span>
-                <span><strong>Creations Hub</strong><small>Student-built projects</small></span>
-                <svg class="ic go" aria-hidden="true"><use href="#i-arrow"/></svg>
-              </a>
-              <a class="hero-link" href="games/index.html">
-                <span class="icon"><svg class="ic" aria-hidden="true"><use href="#i-game"/></svg></span>
-                <span><strong>Games</strong><small>Free browser arcade</small></span>
-                <svg class="ic go" aria-hidden="true"><use href="#i-arrow"/></svg>
-              </a>
-            </div>
-            <p class="hero-note">Members: sign in from the top bar to react and comment on announcements.</p>
+          </div>
+          <aside class="lab-card" aria-label="Start here">
+            <span class="lab-card-kicker">Start here</span>
+            <a class="lab-card-row" href="reviewers.php">
+              <span class="icon"><svg class="ic" aria-hidden="true"><use href="#i-book"/></svg></span>
+              <span><strong>ICT Reviewers</strong><small>Study guides for every track</small></span>
+              <svg class="ic go" aria-hidden="true"><use href="#i-arrow"/></svg>
+            </a>
+            <a class="lab-card-row" href="creations/index.html">
+              <span class="icon"><svg class="ic" aria-hidden="true"><use href="#i-chip"/></svg></span>
+              <span><strong>Creations Hub</strong><small>Student-built projects</small></span>
+              <svg class="ic go" aria-hidden="true"><use href="#i-arrow"/></svg>
+            </a>
+            <a class="lab-card-row" href="games/index.html">
+              <span class="icon"><svg class="ic" aria-hidden="true"><use href="#i-game"/></svg></span>
+              <span><strong>Games</strong><small>Free browser arcade</small></span>
+              <svg class="ic go" aria-hidden="true"><use href="#i-arrow"/></svg>
+            </a>
           </aside>
         </div>
-      </div>
+      </section>
 
       <div class="section-head">
         <span class="section-kicker">Live from the club</span>
@@ -1447,7 +1606,7 @@ $aghiCsrfToken = csrf_token();
             <div class="quicklinks">
               <a href="about.html">&rarr; About Aghimuan</a>
               <a href="faq.html">&rarr; FAQ</a>
-              <a href="reviewers.html">&rarr; ICT Reviewers</a>
+              <a href="reviewers.php">&rarr; ICT Reviewers</a>
               <a href="games/index.html">&rarr; Games</a>
               <a href="creations/index.html">&rarr; Creations Hub</a>
             </div>
@@ -1465,6 +1624,7 @@ $aghiCsrfToken = csrf_token();
       </div>
 
     </main>
+    </div>
 
     <footer>
   <div class="wrap">
@@ -1482,6 +1642,17 @@ $aghiCsrfToken = csrf_token();
 
   </div>
 </div>
+
+<nav class="tabbar" aria-label="Primary mobile">
+  <a href="/index.html" class="is-active" aria-current="page"><svg class="ic" aria-hidden="true"><use href="#i-home"/></svg><span>Home</span></a>
+  <a href="/about.html"><svg class="ic" aria-hidden="true"><use href="#i-info"/></svg><span>About</span></a>
+  <a href="/faq.html"><svg class="ic" aria-hidden="true"><use href="#i-help"/></svg><span>FAQ</span></a>
+  <a href="/reviewers.php"><svg class="ic" aria-hidden="true"><use href="#i-book"/></svg><span>Reviewers</span></a>
+  <a href="/resources/index.html"><svg class="ic" aria-hidden="true"><use href="#i-link"/></svg><span>Resources</span></a>
+  <a href="/creations/index.html"><svg class="ic" aria-hidden="true"><use href="#i-chip"/></svg><span>Creations</span></a>
+  <a href="/games/index.html"><svg class="ic" aria-hidden="true"><use href="#i-game"/></svg><span>Games</span></a>
+  <a class="js-feedback" href="/feedback.php"><svg class="ic" aria-hidden="true"><use href="#i-help"/></svg><span>Feedback</span></a>
+</nav>
 
 <div class="lightbox-overlay" id="lightbox">
   <div class="lightbox-stage">
@@ -1504,8 +1675,9 @@ $aghiCsrfToken = csrf_token();
 <script src="/js/widget/widget-friends.js" defer></script>
 <script src="/js/widget/widget-profile.js" defer></script>
 <script src="/js/user-profile-popup.js" defer></script>
-<script src="/js/member-list.js" defer></script>
-<script>
+<script src="/js/member-list.js?v=2" defer></script>
+<script src="/js/pjax.js?v=2" defer></script>
+<script data-pjax-script>
   // ---------- live hero counters (observes the containers the loaders below fill) ----------
   (function () {
     const annBox = document.getElementById('announcements-container');
@@ -1531,7 +1703,7 @@ $aghiCsrfToken = csrf_token();
     setTimeout(refresh, 3000);
   })();
 </script>
-<script>
+<script data-pjax-script>
   // ---------- gallery image loading state (capture-phase: load/error don't bubble) ----------
   (function () {
     const box = document.getElementById('announcements-container');
@@ -1558,7 +1730,9 @@ $aghiCsrfToken = csrf_token();
     sweep();
   })();
 </script>
-<script>
+<script data-pjax-script>
+(function () {
+  'use strict';
   // ---------- mobile tab switching ----------
   const tabBtns = document.querySelectorAll('#mobileTabBar .tab-btn');
   const colAnnouncements = document.getElementById('colAnnouncements');
@@ -1580,35 +1754,6 @@ $aghiCsrfToken = csrf_token();
     });
   });
 
-  // ---------- sidebar drawer (mobile) ----------
-  const appSidebar = document.getElementById('appSidebar');
-  const sidebarOverlay = document.getElementById('sidebarOverlay');
-  const menuBtn = document.getElementById('menuBtn');
-  const sidebarClose = document.getElementById('sidebarClose');
-
-  function openSidebar() {
-    appSidebar.classList.add('open');
-    appSidebar.classList.add('is-open');
-    sidebarOverlay.hidden = false;
-    menuBtn.setAttribute('aria-expanded', 'true');
-    document.body.classList.add('nav-open');
-  }
-  function closeSidebar() {
-    appSidebar.classList.remove('open');
-    appSidebar.classList.remove('is-open');
-    sidebarOverlay.hidden = true;
-    menuBtn.setAttribute('aria-expanded', 'false');
-    document.body.classList.remove('nav-open');
-  }
-  menuBtn.addEventListener('click', () => {
-    (appSidebar.classList.contains('open') || appSidebar.classList.contains('is-open')) ? closeSidebar() : openSidebar();
-  });
-  sidebarClose.addEventListener('click', closeSidebar);
-  sidebarOverlay.addEventListener('click', closeSidebar);
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') closeSidebar();
-  });
-
   // ---------- temporary feedback link state ----------
   // Static page, so the enabled/paused label comes from the API.
   // Fail-soft: any error leaves the default "Share feedback" label.
@@ -1617,8 +1762,7 @@ $aghiCsrfToken = csrf_token();
       .then((r) => (r.ok ? r.json() : null))
       .then((d) => {
         if (!d || d.enabled !== false) return;
-        const link = document.getElementById('feedbackLink');
-        if (link) link.style.display = 'none';
+        document.querySelectorAll('.js-feedback').forEach((el) => { el.style.display = 'none'; });
       })
       .catch(() => {});
   } catch (_) { /* leave default label */ }
@@ -1892,19 +2036,17 @@ $aghiCsrfToken = csrf_token();
   loadFeaturedCreation();
 
   // ---------- lightbox ----------
+  var S = window.__aghiLightboxState || (window.__aghiLightboxState = { gallery: [], index: 0 });
   const lightboxEl = document.getElementById('lightbox');
   const lightboxImg = document.getElementById('lightboxImg');
   const lightboxCounter = document.getElementById('lightboxCounter');
   const prevArrow = document.getElementById('lightboxPrev');
   const nextArrow = document.getElementById('lightboxNext');
 
-  let currentGallery = [];
-  let currentIndex = 0;
-
   function openLightbox(el) {
     const galleryIndex = Number(el.dataset.gallery);
-    currentGallery = galleryStore[galleryIndex] || [];
-    currentIndex = Number(el.dataset.index);
+    S.gallery = galleryStore[galleryIndex] || [];
+    S.index = Number(el.dataset.index);
     updateLightbox();
     lightboxEl.classList.add('open');
     document.body.style.overflow = 'hidden';
@@ -1916,49 +2058,71 @@ $aghiCsrfToken = csrf_token();
   }
 
   function updateLightbox() {
-    lightboxImg.src = currentGallery[currentIndex];
-    lightboxCounter.textContent = `${currentIndex + 1} / ${currentGallery.length}`;
-    const single = currentGallery.length <= 1;
+    lightboxImg.src = S.gallery[S.index];
+    lightboxCounter.textContent = `${S.index + 1} / ${S.gallery.length}`;
+    const single = S.gallery.length <= 1;
     prevArrow.classList.toggle('hidden', single);
     nextArrow.classList.toggle('hidden', single);
   }
 
   function showNext() {
-    currentIndex = (currentIndex + 1) % currentGallery.length;
+    S.index = (S.index + 1) % S.gallery.length;
     updateLightbox();
   }
 
   function showPrev() {
-    currentIndex = (currentIndex - 1 + currentGallery.length) % currentGallery.length;
+    S.index = (S.index - 1 + S.gallery.length) % S.gallery.length;
     updateLightbox();
   }
 
-  lightboxEl.addEventListener('click', (e) => {
-    if (e.target === lightboxEl) closeLightbox();
-  });
-  document.getElementById('lightboxClose').addEventListener('click', closeLightbox);
-  nextArrow.addEventListener('click', showNext);
-  prevArrow.addEventListener('click', showPrev);
+  window.openLightbox = openLightbox;
 
-  document.addEventListener('keydown', (e) => {
-    if (!lightboxEl.classList.contains('open')) return;
-    if (e.key === 'Escape') closeLightbox();
-    if (e.key === 'ArrowRight') showNext();
-    if (e.key === 'ArrowLeft') showPrev();
-  });
+  if (!window.__aghiLightboxBound) {
+    window.__aghiLightboxBound = true;
+    lightboxEl.addEventListener('click', (e) => {
+      if (e.target === lightboxEl) closeLightbox();
+    });
+    document.getElementById('lightboxClose').addEventListener('click', closeLightbox);
+    nextArrow.addEventListener('click', showNext);
+    prevArrow.addEventListener('click', showPrev);
 
-  let touchStartX = null;
-  lightboxEl.addEventListener('touchstart', (e) => {
-    touchStartX = e.changedTouches[0].clientX;
-  }, { passive: true });
-  lightboxEl.addEventListener('touchend', (e) => {
-    if (touchStartX === null) return;
-    const deltaX = e.changedTouches[0].clientX - touchStartX;
-    if (Math.abs(deltaX) > 40) {
-      deltaX < 0 ? showNext() : showPrev();
-    }
-    touchStartX = null;
-  }, { passive: true });
+    document.addEventListener('keydown', (e) => {
+      if (!lightboxEl.classList.contains('open')) return;
+      if (e.key === 'Escape') closeLightbox();
+      if (e.key === 'ArrowRight') showNext();
+      if (e.key === 'ArrowLeft') showPrev();
+    });
+
+    let touchStartX = null;
+    lightboxEl.addEventListener('touchstart', (e) => {
+      touchStartX = e.changedTouches[0].clientX;
+    }, { passive: true });
+    lightboxEl.addEventListener('touchend', (e) => {
+      if (touchStartX === null) return;
+      const deltaX = e.changedTouches[0].clientX - touchStartX;
+      if (Math.abs(deltaX) > 40) {
+        deltaX < 0 ? showNext() : showPrev();
+      }
+      touchStartX = null;
+    }, { passive: true });
+  }
+})();
 </script>
+<script data-pjax-script>
+  // ---------- top-bar members toggle (desktop) ----------
+  (function () {
+    var btn = document.getElementById('membersBtn');
+    if (!btn) return;
+    if (btn.dataset.pjaxBound === '1') return;
+    btn.dataset.pjaxBound = '1';
+    btn.addEventListener('click', function () {
+      if (!window.AghiMemberList || typeof window.AghiMemberList.toggleCollapsed !== 'function') return;
+      window.AghiMemberList.toggleCollapsed();
+      var open = btn.getAttribute('aria-expanded') === 'true';
+      btn.setAttribute('aria-expanded', String(!open));
+    });
+  })();
+</script>
+<script src="/js/nav-drawer.js" defer></script>
 </body>
 </html>

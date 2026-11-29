@@ -166,32 +166,10 @@ try {
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 
-<link rel="stylesheet" href="styles.css?v=8">
+<link rel="stylesheet" href="/css/ui.css">
+<link rel="stylesheet" href="styles.css?v=12">
 <meta name="csrf-token" content="<?php echo htmlspecialchars($aghiCsrfToken, ENT_QUOTES, 'UTF-8'); ?>">
-<style>
-  :root {
-    --navy: #03037E;
-    --royal: #2B438E;
-    --tech: #3096C7;
-    --cyan: #55F1F8;
-    --silver: #AEB7C0;
-    --steel: #767CA1;
-    --white: #F1F2F5;
-    --charcoal: #15161C;
-    --glass-bg: rgba(255, 255, 255, 0.035);
-    --glass-bg-hover: rgba(255, 255, 255, 0.065);
-    --glass-border: rgba(255, 255, 255, 0.08);
-    --glass-border-active: rgba(85, 241, 248, 0.45);
-    --font-display: 'Space Grotesk', sans-serif;
-    --font-body: 'Inter', sans-serif;
-    --font-mono: 'JetBrains Mono', monospace;
-    --line: rgba(118, 124, 161, 0.28);
-    --line-soft: rgba(118, 124, 161, 0.15);
-    --glass-line: rgba(255, 255, 255, 0.08);
-    --sidebar-w: 275px;
-    --radius: 14px;
-  }
-
+<style data-pjax-style>
   .ic {
     width: 16px;
     height: 16px;
@@ -227,7 +205,7 @@ try {
 
   .app-shell {
     display: grid;
-    grid-template-columns: var(--sidebar-w) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr);
     min-height: 100vh;
     min-height: 100dvh;
     width: 100%;
@@ -1016,51 +994,33 @@ try {
 
 <a href="#main" class="skip-link">Skip to content</a>
 
-<div class="app-shell">
-
-<!-- ============ sticky sidebar chrome ============ -->
-<aside class="app-sidebar" id="appSidebar">
-  <div class="sidebar-head">
-    <a class="brand" href="index.html">
-      <img class="brand-logo" src="CLUB LOGO.png" alt="Aghimuan logo" width="46" height="46">
-      <span class="brand-text">
-        <strong>AGHIMUAN.ONLINE</strong>
-        <small>Connect · Innovate · Explore</small>
-      </span>
-    </a>
-    <button type="button" class="icon-btn sidebar-close" id="sidebarClose" aria-label="Close menu"><svg class="ic" aria-hidden="true"><use href="#i-close"/></svg></button>
-  </div>
-  <nav class="sidebar-nav" aria-label="Primary">
-    <a class="rail-link" href="index.html"><svg class="ic" aria-hidden="true"><use href="#i-home"/></svg><span>Home</span></a>
-    <span class="nav-section">General</span>
-    <a class="rail-link" href="about.html"><svg class="ic" aria-hidden="true"><use href="#i-info"/></svg><span>About</span></a>
-    <a class="rail-link" href="faq.html"><svg class="ic" aria-hidden="true"><use href="#i-help"/></svg><span>FAQ</span></a>
-    <span class="nav-section">Educational</span>
-    <a class="rail-link" href="reviewers.html"><svg class="ic" aria-hidden="true"><use href="#i-book"/></svg><span>Reviewers</span></a>
-    <a class="rail-link" href="resources/index.html"><svg class="ic" aria-hidden="true"><use href="#i-link"/></svg><span>Resource Hub</span></a>
-    <a class="rail-link" href="creations/index.html"><svg class="ic" aria-hidden="true"><use href="#i-chip"/></svg><span>Creations Hub</span></a>
-    <span class="nav-section">Entertainment</span>
-    <a class="rail-link" href="games/index.html"><svg class="ic" aria-hidden="true"><use href="#i-game"/></svg><span>Games</span></a>
-    <a class="rail-link" href="feedback.php" id="feedbackLink" style="margin-top:14px;border:1px solid rgba(85,241,248,.35);background:rgba(85,241,248,.07);"><svg class="ic" aria-hidden="true"><use href="#i-help"/></svg><span id="feedbackLinkText">Share feedback</span><span aria-hidden="true" id="feedbackDot" style="margin-left:auto;width:8px;height:8px;border-radius:50%;background:#55F1F8;box-shadow:0 0 8px rgba(85,241,248,.9);flex:none;"></span></a>
+<header class="topnav">
+  <a class="topnav-brand" href="/index.html">
+    <img class="topnav-logo" src="CLUB LOGO.png" alt="" width="34" height="34" decoding="async">
+    <span class="topnav-name">AGHIMUAN<span class="topnav-dot">.</span></span>
+  </a>
+    <nav class="topnav-links" aria-label="Primary">
+    <a href="/index.html">Home</a>
+    <a href="/about.html">About</a>
+    <a href="/faq.html">FAQ</a>
+    <a href="/reviewers.php">Reviewers</a>
+    <a href="/resources/index.html">Resources</a>
+    <a href="/creations/index.html">Creations</a>
+    <a href="/games/index.html">Games</a>
+    <a class="feedback-link js-feedback" href="/feedback.php" id="feedbackLink">Feedback</a>
   </nav>
-  <div class="sidebar-foot">
-    <a class="side-fb" href="https://www.facebook.com/people/Aghimuan-Club/61566410825100/" target="_blank" rel="noopener" aria-label="Aghimuan on Facebook">
-      <svg class="ic" aria-hidden="true"><use href="#i-fb"/></svg>
-      <span>PCU - D · ICT ORG</span>
-    </a>
+  <div class="topnav-account">
+    <button type="button" class="topnav-members" id="membersBtn" aria-label="Toggle members" aria-expanded="true">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+    </button>
+    <div id="aghi-account-widget"></div>
   </div>
-</aside>
-<div class="sidebar-overlay" id="sidebarOverlay" hidden></div>
+</header>
 
+<div class="app-shell">
   <div class="app-main">
-  <!-- ============ topbar chrome ============ -->
-  <header class="app-topbar">
-    <button type="button" class="icon-btn menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false"><svg class="ic" aria-hidden="true"><use href="#i-menu"/></svg></button>
-    <div class="topbar-actions">
-      <div id="aghi-account-widget"></div>
-    </div>
-  </header>
 
+    <div id="pjax-root">
     <main id="main">
       <div class="profile-card">
         <div class="profile-banner">
@@ -1256,6 +1216,7 @@ try {
         <?php endif; ?>
       </div>
     </main>
+    </div>
 
     <footer>
   <div class="wrap">
@@ -1273,6 +1234,17 @@ try {
   </div>
 </div>
 
+<nav class="tabbar" aria-label="Primary mobile">
+  <a href="/index.html"><svg class="ic" aria-hidden="true"><use href="#i-home"/></svg><span>Home</span></a>
+  <a href="/about.html"><svg class="ic" aria-hidden="true"><use href="#i-info"/></svg><span>About</span></a>
+  <a href="/faq.html"><svg class="ic" aria-hidden="true"><use href="#i-help"/></svg><span>FAQ</span></a>
+  <a href="/reviewers.php"><svg class="ic" aria-hidden="true"><use href="#i-book"/></svg><span>Reviewers</span></a>
+  <a href="/resources/index.html"><svg class="ic" aria-hidden="true"><use href="#i-link"/></svg><span>Resources</span></a>
+  <a href="/creations/index.html"><svg class="ic" aria-hidden="true"><use href="#i-chip"/></svg><span>Creations</span></a>
+  <a href="/games/index.html"><svg class="ic" aria-hidden="true"><use href="#i-game"/></svg><span>Games</span></a>
+  <a class="js-feedback" href="/feedback.php"><svg class="ic" aria-hidden="true"><use href="#i-help"/></svg><span>Feedback</span></a>
+</nav>
+
 <script src="/js/aghi-img-fallback.js"></script>
 <script src="/js/aghi-config.js"></script>
 <script src="/js/emoji-picker-core.js" defer></script>
@@ -1287,8 +1259,9 @@ try {
 <script src="/js/widget/widget-friends.js" defer></script>
 <script src="/js/widget/widget-profile.js" defer></script>
 <script src="/js/user-profile-popup.js" defer></script>
-<script src="/js/member-list.js" defer></script>
-<script type="module">
+<script src="/js/member-list.js?v=2" defer></script>
+<script src="/js/pjax.js?v=2" defer></script>
+<script type="module" data-pjax-script>
   import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
   import { getAuth, GoogleAuthProvider, signInWithPopup } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
 
@@ -1303,7 +1276,9 @@ try {
 
   window.firebaseAuth = { auth, GoogleAuthProvider, signInWithPopup };
 </script>
-<script>
+<script data-pjax-script>
+(function () {
+  'use strict';
   const userId = <?php echo (int)$user['id']; ?>;
   const username = <?php echo json_encode($user['username']); ?>;
   const isSelf = <?php echo $isSelf ? 'true' : 'false'; ?>;
@@ -1482,47 +1457,31 @@ try {
     } catch (err) { /* stay hidden — viewer isn't the owner */ }
   })();
 
-  // ---------- sidebar drawer (mobile) ----------
-  const appSidebar = document.getElementById('appSidebar');
-  const sidebarOverlay = document.getElementById('sidebarOverlay');
-  const menuBtn = document.getElementById('menuBtn');
-  const sidebarClose = document.getElementById('sidebarClose');
-
-  function openSidebar() {
-    appSidebar.classList.add('open');
-    appSidebar.classList.add('is-open');
-    sidebarOverlay.hidden = false;
-    menuBtn.setAttribute('aria-expanded', 'true');
-    document.body.classList.add('nav-open');
-  }
-  function closeSidebar() {
-    appSidebar.classList.remove('open');
-    appSidebar.classList.remove('is-open');
-    sidebarOverlay.hidden = true;
-    menuBtn.setAttribute('aria-expanded', 'false');
-    document.body.classList.remove('nav-open');
-  }
-  menuBtn.addEventListener('click', () => {
-    (appSidebar.classList.contains('open') || appSidebar.classList.contains('is-open')) ? closeSidebar() : openSidebar();
-  });
-  sidebarClose.addEventListener('click', closeSidebar);
-  sidebarOverlay.addEventListener('click', closeSidebar);
-
-  // Feedback pill: show paused state when the form is off. Fail-soft,
-  // any error leaves the default label.
+  // Feedback link: hide when the form is off. Fail-soft.
   try {
     fetch('api/feedback.php', { credentials: 'same-origin' })
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (d) {
         if (!d || d.enabled !== false) return;
-        var link = document.getElementById('feedbackLink');
-        if (link) link.style.display = 'none';
+        document.querySelectorAll('.js-feedback').forEach(function (el) { el.style.display = 'none'; });
       })
       .catch(function (e) {});
   } catch (e) {}
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') closeSidebar();
-  });
+
+  // Top-bar members toggle (desktop).
+  (function () {
+    var btn = document.getElementById('membersBtn');
+    if (!btn) return;
+    if (btn.dataset.pjaxBound === '1') return;
+    btn.dataset.pjaxBound = '1';
+    btn.addEventListener('click', function () {
+      if (!window.AghiMemberList || typeof window.AghiMemberList.toggleCollapsed !== 'function') return;
+      window.AghiMemberList.toggleCollapsed();
+      btn.setAttribute('aria-expanded', String(btn.getAttribute('aria-expanded') === 'true' ? false : true));
+    });
+  })();
+})();
 </script>
+<script src="/js/nav-drawer.js" defer></script>
 </body>
 </html>
