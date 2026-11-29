@@ -298,7 +298,7 @@
     min-width: 0;
   }
 
-  @media (max-width: 920px) {
+  @media (max-width: 1024px) {
     .app-shell {
       grid-template-columns: 1fr;
     }
@@ -340,7 +340,7 @@
     .brand-text small { font-size: 9.5px; overflow: hidden; text-overflow: ellipsis; }
     .sidebar-close.icon-btn { width: 32px; height: 32px; border-radius: 8px; }
   }
-  @media (max-width: 360px) {
+  @media (max-width: 480px) {
     .app-topbar { gap: 6px; padding: 8px 10px; }
     .topbar-actions { gap: 5px; }
     .menu-btn.icon-btn { width: 30px; height: 30px; }
@@ -362,7 +362,7 @@ main{position:relative;width:100%;max-width:min(1400px,100%);margin:0 auto;paddi
 .hub-stats{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
 .hub-spotlight{margin-top:48px;width:100%}
 .hub-browse{margin-top:52px;width:100%}
-.res-letter{flex:0 0 auto;width:44px;height:44px;border-radius:12px;display:inline-flex;align-items:center;justify-content:center;font-family:var(--font-display);font-weight:700;font-size:1.15rem;color:#fff}
+.res-letter{flex:0 0 auto;width:44px;height:44px;border-radius:12px;display:inline-flex;align-items:center;justify-content:center;font-family:var(--font-display);font-weight:700;font-size:1.15rem;color:var(--white)}
 .res-domain{font-family:var(--font-mono);font-size:.72rem;color:var(--steel);letter-spacing:.04em}
 .res-desc{font-size:13px;line-height:1.55;color:var(--silver);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .res-actions{display:flex;align-items:center;gap:10px;margin-top:14px;flex-wrap:wrap}
@@ -372,7 +372,7 @@ main{position:relative;width:100%;max-width:min(1400px,100%);margin:0 auto;paddi
 .fav-btn .ic{width:15px;height:15px}
 .fav-btn:disabled{opacity:.55;cursor:wait}
 .res-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
-.spotlight-letter{display:flex;align-items:center;justify-content:center;min-height:120px;font-family:var(--font-display);font-weight:700;font-size:2.4rem;color:#fff}
+.spotlight-letter{display:flex;align-items:center;justify-content:center;min-height:120px;font-family:var(--font-display);font-weight:700;font-size:2.4rem;color:var(--white)}
 /* Loading shimmer comes from styles.css (.sk / .sk::after / .sk-bar + @keyframes
    shimmer) — the same one creations/ uses. Do not re-declare it here. */
 /* Detail modal body (local). */
@@ -384,7 +384,7 @@ main{position:relative;width:100%;max-width:min(1400px,100%);margin:0 auto;paddi
 .res-detail-cover{width:100%;height:220px;object-fit:cover;border-radius:12px;border:1px solid var(--glass-border);margin:0 0 4px;background:var(--glass-bg)}
 #hubModal .hub-modal-panel{display:flex;flex-direction:column;overflow:hidden;width:min(640px,100%)}
 #hubModal .hub-modal-scroll{flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch}
-@media (max-width:640px){
+@media (max-width:768px){
   #hubModal.hub-modal{padding:14px}
   #hubModal .hub-modal-panel{
     width:100%;
@@ -717,7 +717,7 @@ function cardHTML(it, i) {
   const letter = (it.domain || '?').trim().charAt(0).toUpperCase() || '?';
   const tags = it.tags.slice(0, 4).map(t => `<span class="tag-chip">${esc(t)}</span>`).join('');
   const cover = it.image
-    ? `<img class="cover-art-img" src="${esc(it.image)}" alt="" loading="lazy" data-fallback="hide" style="position:absolute;inset:0">`
+    ? `<img class="cover-art-img" src="${esc(it.image)}" alt="" width="640" height="360" loading="lazy" decoding="async" data-fallback="hide" style="position:absolute;inset:0">`
     : '';
   return `<article class="library-card" data-detail="${it.id}" tabindex="0" role="button" aria-label="View ${esc(it.title)}" style="animation-delay:${Math.min((i || 0) * 45, 420)}ms">`
     + `<div class="cover-art" aria-hidden="true"><span class="res-letter" style="background:${letterColor(it.domain)};width:100%;height:100%;border-radius:0;font-size:2rem">${esc(letter)}</span>${cover}<span class="cover-sheen" aria-hidden="true"></span></div>`
@@ -777,7 +777,7 @@ function renderSpotlight() {
     const letter = (it.domain || '?').trim().charAt(0).toUpperCase() || '?';
     const tags = it.tags.slice(0, 4).map(t => `<span class="tag-chip">${esc(t)}</span>`).join('');
     return `<article class="spotlight-card" data-detail="${it.id}">`
-    + `<div class="spotlight-media cover-art" aria-hidden="true"><span class="spotlight-letter" style="background:${letterColor(it.domain)};width:100%">${esc(letter)}</span>${it.image ? `<img class="cover-art-img" src="${esc(it.image)}" alt="" loading="lazy" data-fallback="hide" style="position:absolute;inset:0">` : ''}</div>`
+    + `<div class="spotlight-media cover-art" aria-hidden="true"><span class="spotlight-letter" style="background:${letterColor(it.domain)};width:100%">${esc(letter)}</span>${it.image ? `<img class="cover-art-img" src="${esc(it.image)}" alt="" width="640" height="360" loading="lazy" decoding="async" data-fallback="hide" style="position:absolute;inset:0">` : ''}</div>`
     + `<div class="spotlight-body">`
     + `<div class="res-domain">${esc(it.domain)}</div>`
     + `<h2 class="spotlight-title">${esc(it.title)}</h2>`
@@ -879,7 +879,7 @@ function openDetail(id) {
       <button type="button" class="icon-btn hub-modal-close" data-close aria-label="Close details"><svg class="ic" aria-hidden="true"><use href="#i-close"/></svg></button>
       <div class="hub-modal-scroll">
       <div class="res-detail">
-        ${it.image ? `<img class="res-detail-cover" src="${esc(it.image)}" alt="" loading="lazy" data-fallback="hide">` : ''}
+        ${it.image ? `<img class="res-detail-cover" src="${esc(it.image)}" alt="" width="640" height="220" loading="lazy" decoding="async" data-fallback="hide">` : ''}
         <div class="res-domain">${esc(it.domain)}</div>
         <h2 id="detailTitle">${esc(it.title)}</h2>
         <div class="res-tags"><span class="tag-chip tag-chip--cat">${esc(catLabel(it.category))}</span><span class="tag-chip tag-chip--cat">${esc(typeLabel(it.type))}</span>${it.tags.map(t => `<span class="tag-chip">${esc(t)}</span>`).join('')}</div>

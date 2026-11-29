@@ -269,11 +269,11 @@ $needsVerification = (int)($me['is_verified'] ?? 0) !== 1;
   .verify-panel::before, .verify-panel::after { content: ""; position: absolute; width: 9px; height: 9px; border: 1.5px solid rgba(255, 193, 7, 0.6); background: var(--charcoal); }
   .verify-panel::before { top: 10px; left: 10px; }
   .verify-panel::after { bottom: 10px; right: 10px; }
-  .verify-head { display: flex; align-items: center; gap: 10px; color: #FFC107; flex-wrap: wrap; }
+  .verify-head { display: flex; align-items: center; gap: 10px; color: var(--warning); flex-wrap: wrap; }
   .verify-head .ic { width: 18px; height: 18px; flex: none; }
-  .verify-head h3 { font-size: 16px; color: #FFC107; }
+  .verify-head h3 { font-size: 16px; color: var(--warning); }
   .verify-panel p { margin: 12px 0 18px; font-size: 13.5px; max-width: 56ch; overflow-wrap: break-word; }
-  .btn-verify { background: linear-gradient(135deg, #FFC107 0%, #FF9800 100%); color: #0d0d10; border-color: transparent; white-space: normal; text-align: center; }
+  .btn-verify { background: var(--warning); color: var(--ink); border-color: transparent; white-space: normal; text-align: center; }
   .btn-verify:hover { transform: translateY(-1px); box-shadow: 0 6px 18px rgba(255, 193, 7, 0.28); filter: brightness(1.04); }
 
   /* form panel */
@@ -286,7 +286,7 @@ $needsVerification = (int)($me['is_verified'] ?? 0) !== 1;
 
   .alert-banner { display: flex; gap: 10px; align-items: flex-start; border-radius: 10px; padding: 13px 15px; margin-bottom: 18px; font-size: 13px; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); overflow-wrap: anywhere; word-break: break-word; }
   .alert-banner .ic { width: 16px; height: 16px; flex: none; margin-top: 1px; }
-  .alert-error { background: rgba(255, 82, 82, 0.09); border: 1px solid rgba(255, 82, 82, 0.35); color: #FF7A7A; }
+  .alert-error { background: rgba(255, 82, 82, 0.09); border: 1px solid rgba(255, 82, 82, 0.35); color: var(--danger); }
   .alert-success { background: rgba(85, 241, 248, 0.09); border: 1px solid rgba(85, 241, 248, 0.4); color: var(--cyan); }
 
   .field { margin-bottom: 22px; width: 100%; }
@@ -352,9 +352,9 @@ $needsVerification = (int)($me['is_verified'] ?? 0) !== 1;
   .field-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 9px; }
   .field-head .field-label { margin-bottom: 0; }
   .char-count { font-family: var(--font-mono); font-size: 10.5px; color: var(--steel); white-space: nowrap; }
-  .char-count.is-near { color: #FFC107; }
-  .char-count.is-over { color: #FF7A7A; }
-  .field-error { margin-top: 7px; font-size: 12px; color: #FF7A7A; }
+  .char-count.is-near { color: var(--warning); }
+  .char-count.is-over { color: var(--danger); }
+  .field-error { margin-top: 7px; font-size: 12px; color: var(--danger); }
   .field-input.is-invalid, .field-textarea.is-invalid { border-color: rgba(255,82,82,.6); }
 
   /* ---- rich-text composer ---- */
@@ -372,6 +372,7 @@ $needsVerification = (int)($me['is_verified'] ?? 0) !== 1;
   .fmt-swatch:hover { transform: scale(1.12); }
   .fmt-swatch.is-on { border-color: var(--white); }
   .composer-area { min-height: 130px; max-height: 320px; overflow-y: auto; padding: 12px 14px; font: 14px/1.6 var(--font-body); color: var(--white); outline: none; overflow-wrap: break-word; }
+  .composer-area:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
   .composer-area:empty::before { content: attr(data-placeholder); color: var(--steel); pointer-events: none; }
   .composer-area p { margin: 0 0 8px; }
   .composer-area ul, .composer-area ol { margin: 6px 0; padding-left: 22px; }
@@ -422,7 +423,7 @@ $needsVerification = (int)($me['is_verified'] ?? 0) !== 1;
   .media-tools { display: flex; gap: 4px; padding: 6px; }
   .mini-btn { flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 4px; min-height: 30px; border-radius: 7px; border: 1px solid var(--glass-border); background: var(--glass-bg); color: var(--silver); cursor: pointer; font-family: var(--font-mono); font-size: 11px; padding: 4px 2px; }
   .mini-btn:hover { color: var(--white); border-color: rgba(85,241,248,.45); }
-  .mini-btn.danger:hover { color: #FF7A7A; border-color: rgba(255,82,82,.5); }
+  .mini-btn.danger:hover { color: var(--danger); border-color: rgba(255,82,82,.5); }
   .mini-btn .ic { width: 12px; height: 12px; }
   .uploading-note { margin-top: 10px; font-family: var(--font-mono); font-size: 11px; color: var(--tech); }
 
@@ -458,7 +459,7 @@ $needsVerification = (int)($me['is_verified'] ?? 0) !== 1;
   .draft-note { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; border: 1px dashed rgba(85,241,248,.4); border-radius: 10px; padding: 10px 14px; margin-bottom: 18px; font-size: 12.5px; color: var(--cyan); }
   .draft-note .btn { margin-left: auto; }
 
-  @media (max-width: 920px) {
+  @media (max-width: 1024px) {
     .app-shell { grid-template-columns: 1fr; }
     .app-sidebar {
       position: fixed; left: 0; top: 0; bottom: 0;
@@ -471,7 +472,7 @@ $needsVerification = (int)($me['is_verified'] ?? 0) !== 1;
     .sidebar-close { display: inline-grid; }
   }
 
-  @media (max-width: 520px) {
+  @media (max-width: 480px) {
     .form-actions { flex-direction: column-reverse; }
     .form-actions .btn { width: 100%; flex: none; }
     .tools-row { flex-direction: column; }
@@ -739,7 +740,7 @@ $needsVerification = (int)($me['is_verified'] ?? 0) !== 1;
               <span class="field-hint">Tap or drag the preview — the crop centers on the crosshair. Applies to the cover image only.</span>
             </div>
             <div class="focus-preview" id="focusPreview" data-aspect="card">
-              <img id="focusImg" src="" alt="Cover preview">
+              <img id="focusImg" src="" alt="Cover preview" width="640" height="400" decoding="async">
               <span class="focus-cross" id="focusCross"></span>
             </div>
             <div class="focus-row">
@@ -1353,7 +1354,7 @@ $needsVerification = (int)($me['is_verified'] ?? 0) !== 1;
     const coverStyle = coverFocus ? ` style="object-position:${coverFocus.x}% ${coverFocus.y}%"` : '';
     $('#reviewBox').innerHTML = `
       <div class="review-card">
-        <div class="review-cover">${cover ? `<img src="${escapeHtml(cover)}" alt=""${coverStyle} data-fallback="hide">` : `<span>NO COVER IMAGE</span>`}</div>
+        <div class="review-cover">${cover ? `<img src="${escapeHtml(cover)}" alt="" width="640" height="274" decoding="async"${coverStyle} data-fallback="hide">` : `<span>NO COVER IMAGE</span>`}</div>
         <div class="review-body">
           <div class="review-title">${escapeHtml(title)}</div>
           <div class="review-meta">${escapeHtml(CAT_LABELS[category] || 'Uncategorized')}</div>
@@ -1436,7 +1437,7 @@ $needsVerification = (int)($me['is_verified'] ?? 0) !== 1;
     const box = document.getElementById('mediaPreview');
     box.innerHTML = uploadedUrls.map((url, i) => `
       <div class="media-item${i === 0 ? ' is-cover' : ''}">
-        <img src="${escapeHtml(url)}" alt="Upload ${i + 1}" loading="lazy" data-fallback="hide">
+        <img src="${escapeHtml(url)}" alt="Upload ${i + 1}" width="85" height="85" loading="lazy" decoding="async" data-fallback="hide">
         ${i === 0 ? `<span class="media-cover-flag">COVER</span>` : `<span class="media-num">#${i + 1}</span>`}
         <div class="media-tools">
           ${i === 0 ? `<button type="button" class="mini-btn" data-adjust="1" title="Position the cover crop">⤢ Adjust</button>` : ''}

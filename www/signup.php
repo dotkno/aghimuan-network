@@ -36,31 +36,13 @@ start_secure_session();
 <link rel="shortcut icon" href="favicon.ico">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/ui.css">
   <style>
-    :root {
-      --navy: #03037E;
-      --royal: #2B438E;
-      --tech: #3096C7;
-      --cyan: #55F1F8;
-      --silver: #AEB7C0;
-      --steel: #767CA1;
-      --white: #F1F2F5;
-      --charcoal: #15161C;
-      --bg-dark: #050811;
-      --glass-bg: rgba(255, 255, 255, 0.03);
-      --glass-card: rgba(14, 20, 32, 0.68);
-      --glass-border: rgba(255, 255, 255, 0.09);
-      --glass-border-glow: rgba(85, 241, 248, 0.35);
-      --font-display: 'Space Grotesk', sans-serif;
-      --font-body: 'Inter', sans-serif;
-      --font-mono: 'JetBrains Mono', monospace;
-    }
-
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       min-height: 100vh;
-      background-color: var(--bg-dark);
+      background-color: var(--ink);
       background-image: 
         radial-gradient(circle at 85% 20%, rgba(48, 150, 199, 0.15) 0%, transparent 45%),
         radial-gradient(circle at 15% 80%, rgba(3, 3, 126, 0.25) 0%, transparent 50%);
@@ -195,7 +177,7 @@ start_secure_session();
     }
 
     .tech-card:hover {
-      border-color: var(--glass-border-glow);
+      border-color: var(--glass-border-active);
     }
 
     .tech-card-code {
@@ -242,7 +224,7 @@ start_secure_session();
       max-width: 440px;
       padding: 40px 36px;
       border-radius: 18px;
-      background: var(--glass-card);
+      background: var(--surface-1);
       backdrop-filter: blur(20px) saturate(140%);
       border: 1px solid var(--glass-border);
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
@@ -455,6 +437,8 @@ start_secure_session();
 </head>
 <body>
 
+  <a href="#main" class="skip-link">Skip to content</a>
+
   <header class="mobile-header">
     <a href="/index.html" class="mobile-brand">
       <img src="CLUB LOGO.png" alt="Aghimuan Logo">
@@ -463,7 +447,7 @@ start_secure_session();
     <span class="mobile-tag">JOIN NETWORK</span>
   </header>
 
-  <main class="desktop-layout">
+  <main class="desktop-layout" id="main">
     <section class="brand-pane">
       <div class="cyber-grid"></div>
 
@@ -517,7 +501,7 @@ start_secure_session();
             <span>Continue with Google</span>
           </button>
 
-          <div class="error" id="ge"></div>
+          <div class="error" id="ge" role="alert"></div>
 
           <p class="foot-note">
             Already a member? <a href="/login.php">Log in</a>
@@ -530,12 +514,12 @@ start_secure_session();
 
           <form id="finish">
             <div class="field-group">
-              <label>Username</label>
-              <input id="username" required maxlength="20" pattern="[A-Za-z0-9_]{3,20}">
+              <label for="username">Username</label>
+              <input id="username" required maxlength="20" pattern="[A-Za-z0-9_]{3,20}" inputmode="text">
             </div>
 
             <div class="field-group">
-              <label>Grade Level</label>
+              <label for="grade">Grade Level</label>
               <select id="grade">
                 <option value="">Prefer not to say</option>
                 <option>G12</option>
@@ -545,7 +529,7 @@ start_secure_session();
             </div>
 
             <div class="field-group">
-              <label>Strand / Track</label>
+              <label for="strand">Strand / Track</label>
               <select id="strand">
                 <option value="">Prefer not to say</option>
                 <option>STEM</option>
@@ -558,7 +542,7 @@ start_secure_session();
             </div>
 
             <div class="field-group">
-              <label>Club / Affiliation</label>
+              <label for="club">Club / Affiliation</label>
               <select id="club">
                 <option value="">No club selected</option>
                 <option>Dagitab</option>
@@ -583,7 +567,7 @@ start_secure_session();
             </div>
 
             <button type="submit" class="btn-submit">Finish Setup</button>
-            <div class="error" id="fe"></div>
+            <div class="error" id="fe" role="alert"></div>
           </form>
         </div>
 
@@ -596,6 +580,7 @@ start_secure_session();
           q = s => document.querySelector(s);
 
     q('#google').onclick = async () => {
+      q('#google').setAttribute('aria-busy', 'true');
       try {
         const [{ initializeApp, getApps }, { getAuth, GoogleAuthProvider, signInWithPopup }] = await Promise.all([
           import('https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js'),
@@ -619,6 +604,7 @@ start_secure_session();
       } catch (x) {
         q('#ge').textContent = x.message;
         q('#ge').style.display = 'block';
+        q('#google').removeAttribute('aria-busy');
       }
     };
 

@@ -69,31 +69,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <link rel="shortcut icon" href="favicon.ico">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/ui.css">
   <style>
-    :root {
-      --navy: #03037E;
-      --royal: #2B438E;
-      --tech: #3096C7;
-      --cyan: #55F1F8;
-      --silver: #AEB7C0;
-      --steel: #767CA1;
-      --white: #F1F2F5;
-      --charcoal: #15161C;
-      --bg-dark: #050811;
-      --glass-bg: rgba(255, 255, 255, 0.03);
-      --glass-card: rgba(14, 20, 32, 0.68);
-      --glass-border: rgba(255, 255, 255, 0.09);
-      --glass-border-glow: rgba(85, 241, 248, 0.35);
-      --font-display: 'Space Grotesk', sans-serif;
-      --font-body: 'Inter', sans-serif;
-      --font-mono: 'JetBrains Mono', monospace;
-    }
-
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       min-height: 100vh;
-      background-color: var(--bg-dark);
+      background-color: var(--ink);
       background-image: 
         radial-gradient(circle at 15% 20%, rgba(48, 150, 199, 0.15) 0%, transparent 45%),
         radial-gradient(circle at 85% 80%, rgba(3, 3, 126, 0.25) 0%, transparent 50%);
@@ -228,7 +210,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 
     .tech-card:hover {
-      border-color: var(--glass-border-glow);
+      border-color: var(--glass-border-active);
     }
 
     .tech-card-code {
@@ -275,7 +257,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
       max-width: 420px;
       padding: 40px 36px;
       border-radius: 18px;
-      background: var(--glass-card);
+      background: var(--surface-1);
       backdrop-filter: blur(20px) saturate(140%);
       border: 1px solid var(--glass-border);
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
@@ -498,6 +480,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 </head>
 <body>
 
+  <a href="#main" class="skip-link">Skip to content</a>
+
   <header class="mobile-header">
     <a href="/index.html" class="mobile-brand">
       <img src="CLUB LOGO.png" alt="Aghimuan Logo">
@@ -506,7 +490,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <span class="mobile-tag">PCU-D ICT</span>
   </header>
 
-  <main class="desktop-layout">
+  <main class="desktop-layout" id="main">
     <section class="brand-pane">
       <div class="cyber-grid"></div>
 
@@ -554,7 +538,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         <p>Continue with Google or enter your credentials.</p>
 
         <?php if ($error): ?>
-          <div class="error"><?= htmlspecialchars($error) ?></div>
+          <div class="error" role="alert"><?= htmlspecialchars($error) ?></div>
         <?php endif; ?>
 
         <button type="button" class="btn-google" id="google">
@@ -562,7 +546,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
           <span>Continue with Google</span>
         </button>
 
-        <div class="js-error error" id="googleError" style="display:none; margin-top:16px;"></div>
+        <div class="js-error error" id="googleError" role="alert" style="display:none; margin-top:16px;"></div>
 
         <div class="divider">or login with password</div>
 
@@ -570,13 +554,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
           <input type="hidden" name="csrf_token" value="<?= htmlspecialchars(csrf_token()) ?>">
 
           <div class="field-group">
-            <label>Username</label>
-            <input type="text" name="username" value="<?= htmlspecialchars($oldUsername) ?>" required autocomplete="username">
+            <label for="loginUsername">Username</label>
+            <input id="loginUsername" type="text" name="username" value="<?= htmlspecialchars($oldUsername) ?>" required autocomplete="username" inputmode="text">
           </div>
 
           <div class="field-group">
-            <label>Password</label>
-            <input type="password" name="password" required autocomplete="current-password">
+            <label for="loginPassword">Password</label>
+            <input id="loginPassword" type="password" name="password" required autocomplete="current-password">
           </div>
 
           <button type="submit" class="btn-submit">Sign In</button>
@@ -596,6 +580,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     b.onclick = async () => {
       b.disabled = true;
+      b.setAttribute('aria-busy', 'true');
       e.style.display = 'none';
       try {
         const [{ initializeApp, getApps }, { getAuth, GoogleAuthProvider, signInWithPopup }] = await Promise.all([
@@ -619,6 +604,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         e.style.display = 'block';
       } finally {
         b.disabled = false;
+        b.removeAttribute('aria-busy');
       }
     };
   </script>

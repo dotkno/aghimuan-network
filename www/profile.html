@@ -445,7 +445,7 @@ try {
     min-width: 0;
   }
 
-  @media (max-width: 920px) {
+  @media (max-width: 1024px) {
     .app-shell {
       grid-template-columns: 1fr;
     }
@@ -487,7 +487,7 @@ try {
     .brand-text small { font-size: 9.5px; overflow: hidden; text-overflow: ellipsis; }
     .sidebar-close.icon-btn { width: 32px; height: 32px; border-radius: 8px; }
   }
-  @media (max-width: 360px) {
+  @media (max-width: 480px) {
     .app-topbar { gap: 6px; padding: 8px 10px; }
     .topbar-actions { gap: 5px; }
     .menu-btn.icon-btn { width: 30px; height: 30px; }
@@ -557,8 +557,8 @@ try {
   }
   .btn-ghost:hover { border-color: rgba(85,241,248,0.55); color: var(--white); background: var(--glass-bg-hover); }
   .btn-amber {
-    background: linear-gradient(135deg, #FFC107 0%, #FF9800 100%);
-    color: #0d0d10;
+    background: var(--warning);
+    color: var(--ink);
   }
   .btn-amber:hover { transform: translateY(-1px); box-shadow: 0 6px 18px rgba(255, 193, 7, 0.3); filter: brightness(1.05); }
 
@@ -592,7 +592,7 @@ try {
     background:
       radial-gradient(circle at 78% 18%, rgba(85,241,248,0.14), transparent 60%),
       radial-gradient(rgba(174,183,192,0.07) 1px, transparent 1.6px),
-      linear-gradient(120deg, var(--navy), var(--royal) 60%, #15161C 130%);
+      linear-gradient(120deg, var(--navy), var(--royal) 60%, var(--charcoal) 130%);
     background-size: auto, 22px 22px, auto;
   }
   .profile-banner-fallback::after {
@@ -670,12 +670,12 @@ try {
     white-space: nowrap;
   }
   .profile-status-pill.verified {
-    color: #4ADE80;
+    color: var(--success);
     border-color: rgba(74,222,128,0.45);
     background: rgba(74,222,128,0.08);
   }
   .profile-status-pill.unverified {
-    color: #FFC107;
+    color: var(--warning);
     border-color: rgba(255,193,7,0.4);
     background: rgba(255,193,7,0.08);
   }
@@ -829,7 +829,7 @@ try {
   .role-badge.sub {
     background: rgba(48,150,199,0.1);
     border-color: rgba(48,150,199,0.45);
-    color: #7cc4e8;
+    color: var(--tech);
   }
   .role-badge.role-custom {
     border-color: rgba(255,255,255,0.16);
@@ -893,7 +893,7 @@ try {
     font-size: 10px;
     letter-spacing: 0.1em;
     text-transform: uppercase;
-    color: #f5c542;
+    color: var(--warning);
     border: 1px solid rgba(245,197,66,0.4);
     border-radius: 6px;
     padding: 2px 8px;
@@ -959,7 +959,7 @@ try {
   footer .foot-social a:hover{color:var(--cyan)}
   footer .foot-social a .ic{width:15px;height:15px}
 
-  @media (max-width: 640px) {
+  @media (max-width: 768px) {
     main { padding: 28px 16px 64px; }
     .profile-identity { flex-direction: column; align-items: flex-start; margin-top: -48px; gap: 14px; }
     .profile-avatar, .profile-avatar-mono { width: 104px; height: 104px; }

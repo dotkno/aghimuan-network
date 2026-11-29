@@ -417,7 +417,7 @@ $aghiCsrfToken = csrf_token();
       const toolsUsed = c.tools_used ? JSON.parse(c.tools_used) : [];
 
       const galleryHtml = mediaUrls.length > 0 
-        ? `<div class="creation-gallery">${mediaUrls.map(url => `<img src="${url}" alt="${escapeHtml(c.title)}" data-fallback="hide" onclick="openLightbox('${url}')">`).join('')}</div>`
+        ? `<div class="creation-gallery">${mediaUrls.map(url => `<img src="${url}" alt="${escapeHtml(c.title)}" width="640" height="400" decoding="async" data-fallback="hide" onclick="openLightbox('${url}')">`).join('')}</div>`
         : '';
 
       const toolsHtml = toolsUsed.length > 0
