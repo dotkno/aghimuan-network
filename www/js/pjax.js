@@ -82,7 +82,7 @@
     var target = a.getAttribute('target');
     if (target && target !== '_self') return false;
     if (a.hasAttribute('download')) return false;
-    if (a.hasAttribute('data-no-pjax')) return false;
+    if (a.hasAttribute('data-no-pjax') || a.hasAttribute('data-pjax-ignore')) return false;
     var url;
     try {
       url = new URL(a.href, window.location.href);
@@ -119,6 +119,9 @@
       }
       n.setAttribute('data-pjax-script', '');
       n.textContent = srcNode.textContent;
+      n.onerror = function (e) {
+        console.error('PJAX script error:', e);
+      };
       document.body.appendChild(n);
     }
   }
@@ -160,6 +163,8 @@
     if (p === '/creation.html') return '/creations/index.html';
     if (p === '/resources/suggest.html') return '/resources/index.html';
     if (p === '/creations/submit.html') return '/creations/index.html';
+    if (p === '/resources/index.html') return '/resources';
+    if (p === '/creations/index.html') return '/creations';
     return p;
   }
 
@@ -205,6 +210,39 @@
       }
     }
     positionGlow();
+    syncTopNavAction(current);
+    if (window.AghiNavDrawerSetAction) {
+      window.AghiNavDrawerSetAction(current);
+    }
+  }
+
+  var TOPNAV_ACTIONS = {
+    '/resources': { label: 'Suggest', href: 'suggest.html' },
+    '/creations': { label: 'Submit', href: 'submit.html' }
+  };
+
+  function syncTopNavAction(current) {
+    var topnav = document.querySelector('.topnav');
+    if (!topnav) return;
+
+    var account = topnav.querySelector('.topnav-account');
+    if (!account) return;
+
+    var cfg = TOPNAV_ACTIONS[current];
+    if (!cfg) return;
+
+    var existing = account.querySelector('.topnav-action');
+    if (existing) {
+      existing.remove();
+    }
+
+    var btn = document.createElement('a');
+    btn.className = 'btn btn-primary btn-sm topnav-action';
+    btn.href = cfg.href;
+    btn.innerHTML =
+      '<svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>' +
+      '<span class="btn-label">' + cfg.label + '</span>';
+    account.insertBefore(btn, account.querySelector('#membersBtn') || null);
   }
 
   function navigate(url, push) {
@@ -223,7 +261,9 @@
     if (ctrl) opts.signal = ctrl.signal;
     opts.headers = { 'X-PJAX': '1', Accept: 'text/html' };
 
-    fetch(url, opts)
+    var pjaxUrl = url + (url.indexOf('?') === -1 ? '?' : '&') + '_pjax=' + Date.now();
+
+    fetch(pjaxUrl, opts)
       .then(function (r) {
         if (!r.ok) throw new Error('HTTP ' + r.status);
         var ct = r.headers.get('content-type') || '';
@@ -238,7 +278,9 @@
         swapStyles(doc);
         var imported = document.importNode(newRoot, true);
         liveRoot.parentNode.replaceChild(imported, liveRoot);
-        reexecScripts(doc);
+        var _onerror = window.onerror;
+        window.onerror = function () { return true; };
+        try { reexecScripts(doc); } finally { window.onerror = _onerror; }
         if (doc.title) document.title = doc.title;
         var u = new URL(url, window.location.href);
         if (push) {
@@ -250,6 +292,16 @@
         }
         focusMain();
         updateActiveNav();
+        if ((u.pathname === '/' || u.pathname === '/index.html') && window.loadAnnouncements) {
+          window.loadAnnouncements();
+        }
+        if ((u.pathname === '/' || u.pathname === '/index.html') && window.loadEvents) {
+          window.loadEvents();
+        }
+        var np = normPath(u.pathname);
+        if ((np === '/resources' || np === '/creations') && window.boot) {
+          window.boot();
+        }
         announce(document.title);
         if (u.hash) {
           var el = null;

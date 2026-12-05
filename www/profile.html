@@ -157,10 +157,10 @@ try {
 <meta name="twitter:image" content="https://aghimuan.online/og-banner.png?v=q3">
 <link rel="canonical" href="https://aghimuan.online/profile.html?username=<?php echo urlencode($user['username']); ?>">
 <link rel="describedby" href="https://aghimuan.online/llms.txt">
-<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
-<link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
-<link rel="shortcut icon" href="favicon.ico">
-<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
+<link rel="shortcut icon" href="/favicon.ico">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1004,8 +1004,8 @@ try {
     <a href="/about.html">About</a>
     <a href="/faq.html">FAQ</a>
     <a href="/reviewers.php">Reviewers</a>
-    <a href="/resources/index.html">Resources</a>
-    <a href="/creations/index.html">Creations</a>
+    <a href="/resources/index.html" data-pjax-ignore>Resources</a>
+    <a href="/creations/index.html" data-pjax-ignore>Creations</a>
     <a href="/games/index.html">Games</a>
     <a class="feedback-link js-feedback" href="/feedback.php" id="feedbackLink">Feedback</a>
   </nav>
@@ -1239,8 +1239,8 @@ try {
   <a href="/about.html"><svg class="ic" aria-hidden="true"><use href="#i-info"/></svg><span>About</span></a>
   <a href="/faq.html"><svg class="ic" aria-hidden="true"><use href="#i-help"/></svg><span>FAQ</span></a>
   <a href="/reviewers.php"><svg class="ic" aria-hidden="true"><use href="#i-book"/></svg><span>Reviewers</span></a>
-  <a href="/resources/index.html"><svg class="ic" aria-hidden="true"><use href="#i-link"/></svg><span>Resources</span></a>
-  <a href="/creations/index.html"><svg class="ic" aria-hidden="true"><use href="#i-chip"/></svg><span>Creations</span></a>
+  <a href="/resources/index.html" data-pjax-ignore><svg class="ic" aria-hidden="true"><use href="#i-link"/></svg><span>Resources</span></a>
+  <a href="/creations/index.html" data-pjax-ignore><svg class="ic" aria-hidden="true"><use href="#i-chip"/></svg><span>Creations</span></a>
   <a href="/games/index.html"><svg class="ic" aria-hidden="true"><use href="#i-game"/></svg><span>Games</span></a>
   <a class="js-feedback" href="/feedback.php"><svg class="ic" aria-hidden="true"><use href="#i-help"/></svg><span>Feedback</span></a>
 </nav>
@@ -1260,8 +1260,8 @@ try {
 <script src="/js/widget/widget-profile.js" defer></script>
 <script src="/js/user-profile-popup.js" defer></script>
 <script src="/js/member-list.js?v=2" defer></script>
-<script src="/js/pjax.js?v=2" defer></script>
-<script type="module" data-pjax-script>
+<script src="/js/pjax.js?v=22" defer></script>
+<script type="module">
   import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
   import { getAuth, GoogleAuthProvider, signInWithPopup } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
 
@@ -1482,6 +1482,6 @@ try {
   })();
 })();
 </script>
-<script src="/js/nav-drawer.js" defer></script>
+<script src="/js/nav-drawer.js?v=4" defer></script>
 </body>
 </html>

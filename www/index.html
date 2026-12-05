@@ -63,10 +63,10 @@ $aghiCsrfToken = csrf_token();
   ]
 }
 </script>
-<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
-<link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
-<link rel="shortcut icon" href="favicon.ico">
-<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
+<link rel="shortcut icon" href="/favicon.ico">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1470,8 +1470,8 @@ $aghiCsrfToken = csrf_token();
     <a href="/about.html">About</a>
     <a href="/faq.html">FAQ</a>
     <a href="/reviewers.php">Reviewers</a>
-    <a href="/resources/index.html">Resources</a>
-    <a href="/creations/index.html">Creations</a>
+    <a href="/resources/index.html" data-pjax-ignore>Resources</a>
+    <a href="/creations/index.html" data-pjax-ignore>Creations</a>
     <a href="/games/index.html">Games</a>
     <a class="feedback-link js-feedback" href="/feedback.php" id="feedbackLink">Feedback</a>
   </nav>
@@ -1517,7 +1517,7 @@ $aghiCsrfToken = csrf_token();
               <span><strong>ICT Reviewers</strong><small>Study guides for every track</small></span>
               <svg class="ic go" aria-hidden="true"><use href="#i-arrow"/></svg>
             </a>
-            <a class="lab-card-row" href="creations/index.html">
+            <a class="lab-card-row" href="creations/index.html" data-pjax-ignore>
               <span class="icon"><svg class="ic" aria-hidden="true"><use href="#i-chip"/></svg></span>
               <span><strong>Creations Hub</strong><small>Student-built projects</small></span>
               <svg class="ic go" aria-hidden="true"><use href="#i-arrow"/></svg>
@@ -1608,7 +1608,7 @@ $aghiCsrfToken = csrf_token();
               <a href="faq.html">&rarr; FAQ</a>
               <a href="reviewers.php">&rarr; ICT Reviewers</a>
               <a href="games/index.html">&rarr; Games</a>
-              <a href="creations/index.html">&rarr; Creations Hub</a>
+              <a href="creations/index.html" data-pjax-ignore>&rarr; Creations Hub</a>
             </div>
           </section>
 
@@ -1648,8 +1648,8 @@ $aghiCsrfToken = csrf_token();
   <a href="/about.html"><svg class="ic" aria-hidden="true"><use href="#i-info"/></svg><span>About</span></a>
   <a href="/faq.html"><svg class="ic" aria-hidden="true"><use href="#i-help"/></svg><span>FAQ</span></a>
   <a href="/reviewers.php"><svg class="ic" aria-hidden="true"><use href="#i-book"/></svg><span>Reviewers</span></a>
-  <a href="/resources/index.html"><svg class="ic" aria-hidden="true"><use href="#i-link"/></svg><span>Resources</span></a>
-  <a href="/creations/index.html"><svg class="ic" aria-hidden="true"><use href="#i-chip"/></svg><span>Creations</span></a>
+  <a href="/resources/index.html" data-pjax-ignore><svg class="ic" aria-hidden="true"><use href="#i-link"/></svg><span>Resources</span></a>
+  <a href="/creations/index.html" data-pjax-ignore><svg class="ic" aria-hidden="true"><use href="#i-chip"/></svg><span>Creations</span></a>
   <a href="/games/index.html"><svg class="ic" aria-hidden="true"><use href="#i-game"/></svg><span>Games</span></a>
   <a class="js-feedback" href="/feedback.php"><svg class="ic" aria-hidden="true"><use href="#i-help"/></svg><span>Feedback</span></a>
 </nav>
@@ -1676,7 +1676,7 @@ $aghiCsrfToken = csrf_token();
 <script src="/js/widget/widget-profile.js" defer></script>
 <script src="/js/user-profile-popup.js" defer></script>
 <script src="/js/member-list.js?v=2" defer></script>
-<script src="/js/pjax.js?v=2" defer></script>
+<script src="/js/pjax.js?v=22" defer></script>
 <script data-pjax-script>
   // ---------- live hero counters (observes the containers the loaders below fill) ----------
   (function () {
@@ -1758,7 +1758,7 @@ $aghiCsrfToken = csrf_token();
   // Static page, so the enabled/paused label comes from the API.
   // Fail-soft: any error leaves the default "Share feedback" label.
   try {
-    fetch('api/feedback.php', { credentials: 'same-origin' })
+    fetch('/api/feedback.php', { credentials: 'same-origin' })
       .then((r) => (r.ok ? r.json() : null))
       .then((d) => {
         if (!d || d.enabled !== false) return;
@@ -1847,7 +1847,7 @@ $aghiCsrfToken = csrf_token();
   const container = document.getElementById('announcements-container');
   galleryStore = [];
   try {
-    const response = await fetch('announcements.json?v=' + Date.now());
+    const response = await fetch('/announcements.json?v=' + Date.now());
     const posts = await response.json();
 
     if (!posts || posts.length === 0) {
@@ -1945,7 +1945,7 @@ $aghiCsrfToken = csrf_token();
   async function loadEvents() {
     const container = document.getElementById('events-container');
     try {
-      const response = await fetch('events.json?v=' + Date.now());
+      const response = await fetch('/events.json?v=' + Date.now());
       const events = await response.json();
 
       if (!events || !Array.isArray(events) || events.length === 0) {
@@ -1998,7 +1998,7 @@ $aghiCsrfToken = csrf_token();
     const panel = document.getElementById('featuredCreationPanel');
 
     try {
-      const response = await fetch('api/creations.php?featured');
+      const response = await fetch('/api/creations.php?featured');
       const data = await response.json();
 
       if (data.ok && data.creation) {
@@ -2106,6 +2106,9 @@ $aghiCsrfToken = csrf_token();
       touchStartX = null;
     }, { passive: true });
   }
+
+  window.loadAnnouncements = loadAnnouncements;
+  window.loadEvents = loadEvents;
 })();
 </script>
 <script data-pjax-script>
@@ -2123,6 +2126,6 @@ $aghiCsrfToken = csrf_token();
     });
   })();
 </script>
-<script src="/js/nav-drawer.js" defer></script>
+<script src="/js/nav-drawer.js?v=4" defer></script>
 </body>
 </html>

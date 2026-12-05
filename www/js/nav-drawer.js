@@ -5,16 +5,23 @@
 (function () {
   'use strict';
 
+  var drawer = null;
+
   var ITEMS = [
     { href: '/index.html', label: 'Home', icon: 'i-home', match: function (p) { return p === '/' || /\/index\.html$/.test(p); } },
     { href: '/about.html', label: 'About', icon: 'i-info', match: function (p) { return /\/about\.html$/.test(p); } },
     { href: '/faq.html', label: 'FAQ', icon: 'i-help', match: function (p) { return /\/faq\.html$/.test(p); } },
     { href: '/reviewers.php', label: 'Reviewers', icon: 'i-book', match: function (p) { return /\/reviewers\.php$/.test(p); } },
-    { href: '/resources/index.html', label: 'Resources', icon: 'i-link', match: function (p) { return /\/resources\//.test(p); } },
-    { href: '/creations/index.html', label: 'Creations', icon: 'i-chip', match: function (p) { return /\/creations\//.test(p) || /\/creation\.html$/.test(p); } },
+    { href: '/resources/index.html', label: 'Resources', icon: 'i-link', match: function (p) { return /\/resources\//.test(p); }, pjaxIgnore: true },
+    { href: '/creations/index.html', label: 'Creations', icon: 'i-chip', match: function (p) { return /\/creations\//.test(p) || /\/creation\.html$/.test(p); }, pjaxIgnore: true },
     { href: '/games/index.html', label: 'Games', icon: 'i-game', match: function (p) { return /\/games\//.test(p); } },
     { href: '/feedback.php', label: 'Feedback', icon: 'i-help', feedback: true, match: function () { return false; } }
   ];
+
+  var DRAWER_ACTIONS = {
+    '/resources': { label: 'Suggest', href: 'suggest.html' },
+    '/creations': { label: 'Submit', href: 'submit.html' }
+  };
 
   function icon(id) {
     return '<svg class="ic" aria-hidden="true"><use href="#' + id + '"/></svg>';
@@ -41,16 +48,18 @@
     overlay.hidden = true;
     document.body.appendChild(overlay);
 
-    var drawer = document.createElement('aside');
-    drawer.className = 'drawer';
-    drawer.id = 'aghiDrawer';
-    drawer.setAttribute('aria-hidden', 'true');
-    drawer.setAttribute('aria-label', 'Menu');
+    var drawerEl = document.createElement('aside');
+    drawerEl.className = 'drawer';
+    drawerEl.id = 'aghiDrawer';
+    drawerEl.setAttribute('aria-hidden', 'true');
+    drawerEl.setAttribute('aria-label', 'Menu');
+    drawer = drawerEl;
 
     var links = ITEMS.map(function (it) {
       var active = it.match(path);
+      var pjaxAttr = it.pjaxIgnore ? ' data-pjax-ignore' : '';
       return '<a class="drawer-link' + (active ? ' is-active' : '') + (it.feedback ? ' js-feedback' : '') + '"' +
-        (active ? ' aria-current="page"' : '') + ' href="' + it.href + '">' +
+        (active ? ' aria-current="page"' : '') + ' href="' + it.href + '"' + pjaxAttr + '>' +
         icon(it.icon) + '<span>' + it.label + '</span></a>';
     }).join('');
 
@@ -124,7 +133,32 @@
         })
         .catch(function () {});
     } catch (e) {}
+
+    setActionButton(path);
   }
+
+  function setActionButton(current) {
+    var nav = drawer.querySelector('.drawer-nav');
+    if (!nav) return;
+
+    var existing = nav.querySelector('.drawer-action');
+    if (existing) {
+      existing.remove();
+    }
+
+    var cfg = DRAWER_ACTIONS[current];
+    if (!cfg) return;
+
+    var link = document.createElement('a');
+    link.className = 'drawer-link drawer-action';
+    link.href = cfg.href;
+    link.innerHTML =
+      '<svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>' +
+      '<span>' + cfg.label + '</span>';
+    nav.appendChild(link);
+  }
+
+  window.AghiNavDrawerSetAction = setActionButton;
 
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', build);

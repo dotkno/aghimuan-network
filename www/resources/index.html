@@ -27,10 +27,10 @@
 }
 </script>
 <meta name="theme-color" content="#15161C">
-<link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png">
-<link rel="icon" type="image/png" sizes="16x16" href="../favicon-16.png">
-<link rel="shortcut icon" href="../favicon.ico">
-<link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
+<link rel="shortcut icon" href="/favicon.ico">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -51,7 +51,7 @@
 <script src="/js/widget/widget-profile.js" defer></script>
 <script src="/js/user-profile-popup.js" defer></script>
 <script src="/js/member-list.js?v=2" defer></script>
-<script src="/js/pjax.js?v=2" defer></script>
+<script src="/js/pjax.js?v=22" defer></script>
 
 <!-- ================= PRODUCTION STYLESHEET ================= -->
 <link rel="stylesheet" href="/css/ui.css">
@@ -431,6 +431,7 @@ footer .foot-social a .ic{width:15px;height:15px}
   <symbol id="i-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5l2.7 5.4 6 .9-4.3 4.2 1 5.9-5.4-2.8-5.4 2.8 1-5.9L3.3 9.8l6-.9L12 3.5z"/></symbol>
   <symbol id="i-link" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 6 0l2.5-2.5a4 4 0 0 0-5.7-5.7L11.5 7"/><path d="M14 10a4 4 0 0 0-6 0l-2.5 2.5a4 4 0 0 0 5.7 5.7L12.5 17"/></symbol>
   <symbol id="i-fb" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M22 12.06C22 6.5 17.52 2 12 2S2 6.5 2 12.06c0 5 3.66 9.15 8.44 9.94v-7.03H7.9v-2.91h2.54V9.85c0-2.5 1.49-3.89 3.77-3.89 1.09 0 2.23.2 2.23.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56v1.88h2.78l-.44 2.91h-2.34V22c4.78-.79 8.44-4.94 8.44-9.94z"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M23 4v6h-6"/><path d="M1 20v-6h6"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></symbol>
 </svg>
 
 <a href="#main" class="skip-link">Skip to content</a>
@@ -445,8 +446,8 @@ footer .foot-social a .ic{width:15px;height:15px}
     <a href="/about.html">About</a>
     <a href="/faq.html">FAQ</a>
     <a href="/reviewers.php">Reviewers</a>
-    <a href="/resources/index.html" class="is-active" aria-current="page">Resources</a>
-    <a href="/creations/index.html">Creations</a>
+    <a href="/resources/index.html" data-pjax-ignore class="is-active" aria-current="page">Resources</a>
+    <a href="/creations/index.html" data-pjax-ignore>Creations</a>
     <a href="/games/index.html">Games</a>
     <a class="feedback-link js-feedback" href="/feedback.php" id="feedbackLink">Feedback</a>
   </nav>
@@ -520,6 +521,10 @@ footer .foot-social a .ic{width:15px;height:15px}
             </select>
           </label>
           <button type="button" class="filter-btn" id="favOnlyBtn" aria-pressed="false" hidden>★ Saved</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="manualRefreshBtn" onclick="if (window.boot) window.boot(); else location.reload()" aria-label="Refresh resources">
+            <svg class="ic" aria-hidden="true"><use href="#i-refresh"/></svg>
+            <span>Refresh</span>
+          </button>
         </div>
       </div>
 
@@ -618,8 +623,8 @@ footer .foot-social a .ic{width:15px;height:15px}
   <a href="/about.html"><svg class="ic" aria-hidden="true"><use href="#i-info"/></svg><span>About</span></a>
   <a href="/faq.html"><svg class="ic" aria-hidden="true"><use href="#i-help"/></svg><span>FAQ</span></a>
   <a href="/reviewers.php"><svg class="ic" aria-hidden="true"><use href="#i-book"/></svg><span>Reviewers</span></a>
-  <a href="/resources/index.html" class="is-active" aria-current="page"><svg class="ic" aria-hidden="true"><use href="#i-link"/></svg><span>Resources</span></a>
-  <a href="/creations/index.html"><svg class="ic" aria-hidden="true"><use href="#i-chip"/></svg><span>Creations</span></a>
+  <a href="/resources/index.html" data-pjax-ignore class="is-active" aria-current="page"><svg class="ic" aria-hidden="true"><use href="#i-link"/></svg><span>Resources</span></a>
+  <a href="/creations/index.html" data-pjax-ignore><svg class="ic" aria-hidden="true"><use href="#i-chip"/></svg><span>Creations</span></a>
   <a href="/games/index.html"><svg class="ic" aria-hidden="true"><use href="#i-game"/></svg><span>Games</span></a>
   <a class="js-feedback" href="/feedback.php"><svg class="ic" aria-hidden="true"><use href="#i-help"/></svg><span>Feedback</span></a>
 </nav>
@@ -853,7 +858,7 @@ async function toggleFav(id, btn) {
   if (!session.csrfToken) { toast('Session not ready yet — try again in a second.'); return; }
   btn.disabled = true;
   try {
-    const r = await fetch('../api/resource-favorite.php', {
+    const r = await fetch('/api/resource-favorite.php', {
       method: 'POST', credentials: 'same-origin',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ resourceId: id, csrf_token: session.csrfToken }),
@@ -914,9 +919,9 @@ async function boot() {
   renderSkeletons();
   const t0 = performance.now();
   const [sRes, fRes, iRes] = await Promise.all([
-    fetchJSON('../api/session.php'),
-    fetchJSON('../api/resources.php?featured'),
-    fetchJSON('../api/resources.php')
+    fetchJSON('/api/session.php'),
+    fetchJSON('/api/resources.php?featured'),
+    fetchJSON('/api/resources.php')
   ]);
   if (sRes.ok && sRes.data) {
     session.loggedIn = !!sRes.data.loggedIn;
@@ -1040,7 +1045,7 @@ if (!window.__aghiResKeyBound) {
 
 // Feedback link: hide when the form is off. Fail-soft.
 try {
-  fetch('../api/feedback.php', { credentials: 'same-origin' })
+  fetch('/api/feedback.php', { credentials: 'same-origin' })
     .then(function (r) { return r.ok ? r.json() : null; })
     .then(function (d) {
       if (!d || d.enabled !== false) return;
@@ -1063,8 +1068,9 @@ try {
 })();
 
 boot();
+window.boot = boot;
 })();
 </script>
-<script src="/js/nav-drawer.js" defer></script>
+<script src="/js/nav-drawer.js?v=4" defer></script>
 </body>
 </html>
